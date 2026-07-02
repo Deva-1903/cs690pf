@@ -1,0 +1,9 @@
+sqlite_build_mode=local-amalgamation
+sqlite_url=https://www.sqlite.org/2026/sqlite-autoconf-3530100.tar.gz
+sqlite_c=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/sqlite-autoconf-3530100/sqlite3.c
+sqlite_include=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/sqlite-autoconf-3530100
+compiler=gcc
+cflags=-O2 -g -std=c11 -Wall -Wextra -Wno-unused-parameter
+opt_level=O2
+binary_path=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/paper_mytkowicz/sqlite_layout/sqlite_layout_bench_fixed
+sqlite_version=3.53.1

@@ -1,0 +1,7 @@
+timestamp,hostname,allocator,event,value,unit,raw_file,exit_code
+"2026-05-07T15:13:33-0400","elnux1.cs.umass.edu","hoard","cycles","649883117","","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/perf_stat_hoard.csv","127"
+"2026-05-07T15:13:33-0400","elnux1.cs.umass.edu","hoard","instructions","985910029","","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/perf_stat_hoard.csv","127"
+"2026-05-07T15:13:33-0400","elnux1.cs.umass.edu","hoard","cache-references","285860","","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/perf_stat_hoard.csv","127"
+"2026-05-07T15:13:33-0400","elnux1.cs.umass.edu","hoard","cache-misses","12784","","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/perf_stat_hoard.csv","127"
+"2026-05-07T15:13:33-0400","elnux1.cs.umass.edu","hoard","branches","89925863","","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/perf_stat_hoard.csv","127"
+"2026-05-07T15:13:33-0400","elnux1.cs.umass.edu","hoard","branch-misses","47163","","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/perf_stat_hoard.csv","127"

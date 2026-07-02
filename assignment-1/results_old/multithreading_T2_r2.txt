@@ -1,0 +1,17 @@
+
+ Performance counter stats for './multithreading 768 3 64':
+
+           1191.33 msec task-clock                #    1.952 CPUs utilized          
+        2848480766      L1-dcache-loads           #    2.391 G/sec                    (66.11%)
+         232998227      L1-dcache-load-misses     #    8.18% of all L1-dcache accesses  (66.78%)
+          24386209      LLC-loads                 #   20.470 M/sec                    (67.10%)
+             10999      LLC-load-misses           #    0.05% of all LL-cache accesses  (67.10%)
+        2882166582      dTLB-loads                #    2.419 G/sec                    (66.95%)
+             21140      dTLB-load-misses          #    0.00% of all dTLB cache accesses  (66.28%)
+
+       0.610284198 seconds time elapsed
+
+       1.184023000 seconds user
+       0.008000000 seconds sys
+
+

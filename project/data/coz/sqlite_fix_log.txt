@@ -1,0 +1,8 @@
+=== apply_sqlite_fix.sh (stub mode) ===
+started_at=2026-05-08T23:36:49-0400
+patch_dir=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/paper_coz/patches
+
+=== fix summary ===
+patch_file=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/paper_coz/patches/sqlite_indirect_to_direct.patch
+patch_present=no
+notes_file=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/paper_coz/patches/PATCH_FINALIZATION_NOTES.txt

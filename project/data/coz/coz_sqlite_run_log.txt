@@ -1,0 +1,21 @@
+=== run_coz_sqlite_edlab.sh ===
+host=elnux2.cs.umass.edu
+is_edlab=true
+run_date=2026-05-08T23:36:47-0400
+kernel=Linux 5.15.0-174-generic #184-Ubuntu SMP Fri Mar 13 18:41:50 UTC 2026
+cpu_model=Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+num_cpus=56
+compiler=g++
+compiler_version=g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+git_commit=a10cd60
+coz_bin=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/bin/coz
+bench=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/paper_coz/sqlite_case_study/sqlite_threadtest_coz_before
+threads=4 inserts=5000 coz_duration=60
+coz_output=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/coz/profile.coz
+Running: taskset -c 0-3 /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/bin/coz run --output=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/coz/profile.coz --end-after-time=60 --- /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/paper_coz/sqlite_case_study/sqlite_threadtest_coz_before --threads 4 --inserts 5000
+
+=== coz exit ===
+exit_code=2
+raw_output=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/coz/coz_sqlite_raw.txt
+profile=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/coz/profile.coz
+profile_bytes=0 (file missing)

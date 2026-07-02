@@ -1,0 +1,62 @@
+=== run_perf_sqlite_edlab.sh ===
+host=elnux2.cs.umass.edu
+is_edlab=true
+run_date=2026-05-08T23:36:47-0400
+kernel=Linux 5.15.0-174-generic #184-Ubuntu SMP Fri Mar 13 18:41:50 UTC 2026
+cpu_model=Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+num_cpus=56
+compiler=g++
+compiler_version=g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+git_commit=a10cd60
+bench=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/paper_coz/sqlite_case_study/sqlite_threadtest_coz_before
+threads=4 inserts=5000
+perf record: taskset -c 0-3 perf record -F 999 -g --call-graph fp -o /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/coz/perf_sqlite_before.data -- /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/paper_coz/sqlite_case_study/sqlite_threadtest_coz_before --threads 4 --inserts 5000
+WARNING: Kernel address maps (/proc/{kallsyms,modules}) are restricted,
+check /proc/sys/kernel/kptr_restrict and /proc/sys/kernel/perf_event_paranoid.
+
+Samples in kernel functions may not be resolved if a suitable vmlinux
+file is not found in the buildid cache or in the vmlinux path.
+
+Samples in kernel modules won't be resolved at all.
+
+If some relocation was applied (e.g. kexec) symbols may be misresolved
+even with a suitable vmlinux or kallsyms file.
+
+Couldn't record kernel reference relocation symbol
+Symbol resolution may be skewed if relocation was used (e.g. kexec).
+Check /proc/kallsyms permission or run as root.
+ddl tid=0: database table is locked
+ddl tid=1: database table is locked
+KV threads=4
+KV inserts_per_thread=5000
+KV total_inserts=10000
+KV seconds=0.020852184
+KV inserts_per_second=479566.073
+[ perf record: Woken up 2 times to write data ]
+[ perf record: Captured and wrote 0.009 MB /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/coz/perf_sqlite_before.data (59 samples) ]
+Warning:
+Kernel address maps (/proc/{kallsyms,modules}) were restricted.
+
+Check /proc/sys/kernel/kptr_restrict before running 'perf record'.
+
+As no suitable kallsyms nor vmlinux was found, kernel samples
+can't be resolved.
+
+Samples in kernel modules can't be resolved as well.
+
+Warning:
+Kernel address maps (/proc/{kallsyms,modules}) were restricted.
+
+Check /proc/sys/kernel/kptr_restrict before running 'perf record'.
+
+As no suitable kallsyms nor vmlinux was found, kernel samples
+can't be resolved.
+
+Samples in kernel modules can't be resolved as well.
+
+
+=== summary ===
+perf_data=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/coz/perf_sqlite_before.data
+perf_report=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/coz/perf_sqlite_before_report.txt
+perf_summary=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/coz/perf_sqlite_before_summary.txt
+data_bytes=39044

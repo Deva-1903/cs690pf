@@ -1,0 +1,38 @@
+Hoard allocator analysis
+Generated: 2026-05-07T15:13:22.112503-04:00
+Scalability CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/hoard/allocator_scalability.csv
+False-sharing CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/hoard/false_sharing.csv
+Scalability summary: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/hoard/allocator_scalability_summary.csv
+False-sharing summary: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/hoard/false_sharing_summary.csv
+
+Allocator scalability winners by thread count:
+- 1 threads: mimalloc mean_ops_per_sec=54068994.183 ratio_vs_glibc=3.6222294821373375
+- 2 threads: jemalloc mean_ops_per_sec=97794152.982 ratio_vs_glibc=3.0686145746507756
+- 4 threads: mimalloc mean_ops_per_sec=152882259.284 ratio_vs_glibc=2.3280797109140545
+- 8 threads: jemalloc mean_ops_per_sec=259864183.581 ratio_vs_glibc=2.685419898906617
+- 16 threads: jemalloc mean_ops_per_sec=409392043.881 ratio_vs_glibc=2.544365523957413
+- 32 threads: jemalloc mean_ops_per_sec=451288344.191 ratio_vs_glibc=1.6955809522850243
+
+False-sharing summary notes:
+- allocator=glibc threads=1 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=409576776.330
+- allocator=jemalloc threads=1 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=444301009.520
+- allocator=mimalloc threads=1 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=444705025.855
+- allocator=glibc threads=2 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=721052926.000
+- allocator=jemalloc threads=2 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=718409952.150
+- allocator=mimalloc threads=2 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=651731755.453
+- allocator=glibc threads=4 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=1364682993.593
+- allocator=jemalloc threads=4 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=1502394500.892
+- allocator=mimalloc threads=4 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=1411771488.393
+- allocator=glibc threads=8 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=2303719553.446
+- allocator=jemalloc threads=8 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=2562022598.689
+- allocator=mimalloc threads=8 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=2561049647.163
+- allocator=glibc threads=16 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=5627070484.489
+- allocator=jemalloc threads=16 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=6347453300.754
+- allocator=mimalloc threads=16 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=5383708543.638
+- allocator=glibc threads=32 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=9738623397.257
+- allocator=jemalloc threads=32 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=9763156741.619
+- allocator=mimalloc threads=32 mode=thread mean_shared_pairs=0.0 mean_ops_per_sec=9221529154.665
+
+Plots:
+- /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/plots/hoard/allocator_scalability_throughput.png
+- /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/plots/hoard/false_sharing_throughput.png

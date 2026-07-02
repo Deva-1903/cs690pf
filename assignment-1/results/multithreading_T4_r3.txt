@@ -1,0 +1,16 @@
+
+ Performance counter stats for './multithreading 768 3 64':
+
+     2,863,269,015      L1-dcache-loads                                               (65.53%)
+       200,787,407      L1-dcache-load-misses     #    7.01% of all L1-dcache accesses  (66.57%)
+         3,976,377      LLC-loads                                                     (67.60%)
+            10,009      LLC-load-misses           #    0.25% of all LL-cache accesses  (67.60%)
+     2,816,871,757      dTLB-loads                                                    (67.47%)
+            38,456      dTLB-load-misses          #    0.00% of all dTLB cache accesses  (66.44%)
+
+       0.252954484 seconds time elapsed
+
+       0.902488000 seconds user
+       0.012141000 seconds sys
+
+

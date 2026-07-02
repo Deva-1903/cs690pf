@@ -1,0 +1,17 @@
+
+ Performance counter stats for './naive 768 3':
+
+           2906.91 msec task-clock                #    0.999 CPUs utilized          
+        2732193194      L1-dcache-loads           #  939.896 M/sec                    (66.70%)
+        1366288060      L1-dcache-load-misses     #   50.01% of all L1-dcache accesses  (66.70%)
+        1362847832      LLC-loads                 #  468.830 M/sec                    (66.70%)
+             52096      LLC-load-misses           #    0.00% of all LL-cache accesses  (66.70%)
+        2728574280      dTLB-loads                #  938.651 M/sec                    (66.60%)
+            135291      dTLB-load-misses          #    0.00% of all dTLB cache accesses  (66.60%)
+
+       2.908515980 seconds time elapsed
+
+       2.899847000 seconds user
+       0.007999000 seconds sys
+
+

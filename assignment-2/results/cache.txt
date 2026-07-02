@@ -1,0 +1,16 @@
+
+ Performance counter stats for './cache 512 5':
+
+         703600308      cycles                                                        (65.99%)
+         654558879      instructions              #    0.93  insn per cycle           (82.99%)
+         224257081      L1-dcache-loads                                               (83.00%)
+          88708042      L1-dcache-load-misses     #   39.56% of all L1-dcache accesses  (83.17%)
+          69865915      LLC-loads                                                     (84.69%)
+              2858      LLC-load-misses           #    0.00% of all LL-cache accesses  (83.15%)
+
+       0.249841219 seconds time elapsed
+
+       0.228030000 seconds user
+       0.008001000 seconds sys
+
+

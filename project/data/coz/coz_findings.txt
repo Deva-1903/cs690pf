@@ -1,0 +1,23 @@
+Paper 1 (Coz, real) SQLite case-study findings
+============================================================
+
+Coz profile: NOT_PARSED (file missing or empty).
+
+Before/after measured speedup:
+  threads=1 actual=0.26%
+  threads=2 actual=-0.25%
+  threads=4 actual=-1.56%
+  threads=8 actual=-7.32%
+
+perf record/report: no data parsed.
+
+
+Provenance / verdict guidance:
+  - The fix patch in paper_coz/patches/ ships as a STUB.
+    Until paper_coz/patches/PATCH_FINALIZATION_NOTES.txt is acted on,
+    the after-build is byte-equivalent to the before-build and the
+    before/after speedup is expected to be ~0%. The verifier returns
+    PRELIMINARY in that case so the report does not over-claim.
+  - All timing numbers above are valid only if collected on EdLab
+    (verifier checks the host column).
+

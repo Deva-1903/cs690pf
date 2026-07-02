@@ -1,0 +1,8 @@
+# started on Thu May  7 13:40:37 2026
+
+94978338,,cycles,19478463,55.20,,
+135789902,,instructions,27473945,77.86,1.43,insn per cycle
+11002042,,branches,31286178,88.66,,
+11509,,branch-misses,31287631,88.67,0.10,of all branches
+4083,,cache-misses,31286524,88.66,,
+4697,,L1-icache-load-misses,27808340,78.81,,

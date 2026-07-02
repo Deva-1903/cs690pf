@@ -1,0 +1,39 @@
+paper_coz pipeline run
+host=Devas-MacBook-Pro.local date=2026-05-08T21:13:17 git=8cde9a6
+reps=2 speedups=0 25 50 100 items=80 workers=1/1/1/1 targets=stage_1 stage_2 stage_3 stage_4
+[pipeline] mode=baseline target=none speedup%=0.00 items=80 w=1/1/1/1 real=0.171s eff=0.171s pps=467.92
+[pipeline] mode=baseline target=none speedup%=0.00 items=80 w=1/1/1/1 real=0.156s eff=0.156s pps=512.59
+[pipeline] mode=causal target=stage_1 speedup%=0.00 items=80 w=1/1/1/1 real=0.156s eff=0.156s pps=514.41
+[pipeline] mode=causal target=stage_1 speedup%=0.00 items=80 w=1/1/1/1 real=0.155s eff=0.155s pps=515.28
+[pipeline] mode=causal target=stage_1 speedup%=25.00 items=80 w=1/1/1/1 real=0.155s eff=0.147s pps=545.67
+[pipeline] mode=causal target=stage_1 speedup%=25.00 items=80 w=1/1/1/1 real=0.156s eff=0.147s pps=543.92
+[pipeline] mode=causal target=stage_1 speedup%=50.00 items=80 w=1/1/1/1 real=0.158s eff=0.140s pps=572.36
+[pipeline] mode=causal target=stage_1 speedup%=50.00 items=80 w=1/1/1/1 real=0.157s eff=0.139s pps=576.74
+[pipeline] mode=causal target=stage_1 speedup%=100.00 items=80 w=1/1/1/1 real=0.158s eff=0.122s pps=657.53
+[pipeline] mode=causal target=stage_1 speedup%=100.00 items=80 w=1/1/1/1 real=0.159s eff=0.122s pps=655.25
+[pipeline] mode=causal target=stage_2 speedup%=0.00 items=80 w=1/1/1/1 real=0.155s eff=0.155s pps=516.60
+[pipeline] mode=causal target=stage_2 speedup%=0.00 items=80 w=1/1/1/1 real=0.157s eff=0.157s pps=510.46
+[pipeline] mode=causal target=stage_2 speedup%=25.00 items=80 w=1/1/1/1 real=0.156s eff=0.144s pps=556.90
+[pipeline] mode=causal target=stage_2 speedup%=25.00 items=80 w=1/1/1/1 real=0.157s eff=0.144s pps=556.29
+[pipeline] mode=causal target=stage_2 speedup%=50.00 items=80 w=1/1/1/1 real=0.156s eff=0.131s pps=612.05
+[pipeline] mode=causal target=stage_2 speedup%=50.00 items=80 w=1/1/1/1 real=0.157s eff=0.131s pps=610.07
+[pipeline] mode=causal target=stage_2 speedup%=100.00 items=80 w=1/1/1/1 real=0.156s eff=0.105s pps=762.06
+[pipeline] mode=causal target=stage_2 speedup%=100.00 items=80 w=1/1/1/1 real=0.156s eff=0.105s pps=761.49
+[pipeline] mode=causal target=stage_3 speedup%=0.00 items=80 w=1/1/1/1 real=0.155s eff=0.155s pps=516.55
+[pipeline] mode=causal target=stage_3 speedup%=0.00 items=80 w=1/1/1/1 real=0.155s eff=0.155s pps=514.57
+[pipeline] mode=causal target=stage_3 speedup%=25.00 items=80 w=1/1/1/1 real=0.213s eff=0.162s pps=494.49
+[pipeline] mode=causal target=stage_3 speedup%=25.00 items=80 w=1/1/1/1 real=0.215s eff=0.163s pps=490.23
+[pipeline] mode=causal target=stage_3 speedup%=50.00 items=80 w=1/1/1/1 real=0.274s eff=0.166s pps=483.25
+[pipeline] mode=causal target=stage_3 speedup%=50.00 items=80 w=1/1/1/1 real=0.278s eff=0.167s pps=478.87
+[pipeline] mode=causal target=stage_3 speedup%=100.00 items=80 w=1/1/1/1 real=0.287s eff=0.080s pps=998.83
+[pipeline] mode=causal target=stage_3 speedup%=100.00 items=80 w=1/1/1/1 real=0.286s eff=0.081s pps=991.53
+[pipeline] mode=causal target=stage_4 speedup%=0.00 items=80 w=1/1/1/1 real=0.158s eff=0.158s pps=505.05
+[pipeline] mode=causal target=stage_4 speedup%=0.00 items=80 w=1/1/1/1 real=0.157s eff=0.157s pps=509.23
+[pipeline] mode=causal target=stage_4 speedup%=25.00 items=80 w=1/1/1/1 real=0.158s eff=0.151s pps=530.61
+[pipeline] mode=causal target=stage_4 speedup%=25.00 items=80 w=1/1/1/1 real=0.157s eff=0.150s pps=531.95
+[pipeline] mode=causal target=stage_4 speedup%=50.00 items=80 w=1/1/1/1 real=0.157s eff=0.143s pps=558.23
+[pipeline] mode=causal target=stage_4 speedup%=50.00 items=80 w=1/1/1/1 real=0.156s eff=0.143s pps=560.19
+[pipeline] mode=causal target=stage_4 speedup%=100.00 items=80 w=1/1/1/1 real=0.158s eff=0.132s pps=605.65
+[pipeline] mode=causal target=stage_4 speedup%=100.00 items=80 w=1/1/1/1 real=0.156s eff=0.130s pps=613.65
+[pipeline] mode=actual_rebalance target=stage_3 speedup%=0.00 items=80 w=1/1/2/1 real=0.082s eff=0.082s pps=979.91
+[pipeline] mode=actual_rebalance target=stage_3 speedup%=0.00 items=80 w=1/1/2/1 real=0.082s eff=0.082s pps=980.76

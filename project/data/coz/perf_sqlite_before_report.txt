@@ -1,0 +1,1863 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 59  of event 'cycles'
+# Event count (approx.): 48501803
+#
+# Children      Self  Command          Shared Object                 Symbol                                     
+# ........  ........  ...............  ............................  ...........................................
+#
+    84.18%     0.00%  sqlite_threadte  libc.so.6                     [.] start_thread
+            |
+            ---start_thread
+               |          
+               |--83.53%--worker
+               |          |          
+               |          |--44.86%--sqlite3_step
+               |          |          |          
+               |          |          |--41.99%--sqlite3VdbeExec
+               |          |          |          |          
+               |          |          |          |--9.84%--vdbeLeave
+               |          |          |          |          |          
+               |          |          |          |          |--5.95%--__GI___lll_lock_wake
+               |          |          |          |          |          |          
+               |          |          |          |          |          |--3.01%--0xffffffffa2400225
+               |          |          |          |          |          |          
+               |          |          |          |          |           --2.94%--0xffffffffa2400124
+               |          |          |          |          |                     0xffffffffa23d3bf6
+               |          |          |          |          |                     0xffffffffa16036a2
+               |          |          |          |          |                     0xffffffffa1798598
+               |          |          |          |          |                     0xffffffffa1797ef2
+               |          |          |          |          |                     0xffffffffa1794390
+               |          |          |          |          |          
+               |          |          |          |           --3.89%--pthread_mutex_unlock@@GLIBC_2.2.5
+               |          |          |          |          
+               |          |          |          |--9.70%--__GI___lll_lock_wait
+               |          |          |          |          |          
+               |          |          |          |          |--3.90%--0xffffffffa2400225
+               |          |          |          |          |          
+               |          |          |          |          |--3.02%--0xffffffffa24000a0
+               |          |          |          |          |          
+               |          |          |          |           --2.79%--0xffffffffa2400124
+               |          |          |          |                     0xffffffffa23d3bf6
+               |          |          |          |                     0xffffffffa16036a2
+               |          |          |          |                     0xffffffffa1798598
+               |          |          |          |                     0xffffffffa1797ed9
+               |          |          |          |                     0xffffffffa1794ee8
+               |          |          |          |                     0xffffffffa179440c
+               |          |          |          |          
+               |          |          |          |--7.14%--btreeLast
+               |          |          |          |          moveToRoot
+               |          |          |          |          |          
+               |          |          |          |           --3.25%--getAndInitPage
+               |          |          |          |          
+               |          |          |          |--3.58%--__memset_avx2_unaligned_erms_rtm
+               |          |          |          |          
+               |          |          |          |--3.25%--getPageNormal
+               |          |          |          |          
+               |          |          |          |--2.86%--pthread_mutex_lock@@GLIBC_2.2.5
+               |          |          |          |          
+               |          |          |           --2.67%--btreeBeginTrans
+               |          |          |          
+               |          |           --2.87%--allocateCursor
+               |          |          
+               |          |--21.69%--sqlite3BtreeOpen
+               |          |          0xffffffffa2400c07
+               |          |          0xffffffffa23d7e77
+               |          |          0xffffffffa16a6059
+               |          |          0xffffffffa190e9a8
+               |          |          0xffffffffa190e5e5
+               |          |          0xffffffffa190c57d
+               |          |          0xffffffffa190bd60
+               |          |          0xffffffffa190bc4b
+               |          |          0xffffffffa190a62c
+               |          |          |          
+               |          |          |--18.17%--0xffffffffa18c4171
+               |          |          |          0xffffffffa18d027d
+               |          |          |          0xffffffffa18cfd6a
+               |          |          |          0xffffffffa18cfb30
+               |          |          |          0xffffffffc0bc7527
+               |          |          |          0xffffffffa18cf6b6
+               |          |          |          0xffffffffa18c2a2d
+               |          |          |          0xffffffffa18c274f
+               |          |          |          0xffffffffa23e719a
+               |          |          |          0xffffffffa174217c
+               |          |          |          0xffffffffa1741fcf
+               |          |          |          
+               |          |           --3.52%--0xffffffffa18c3cb3
+               |          |                     0xffffffffa18c1e5a
+               |          |                     0xffffffffa23e718b
+               |          |          
+               |          |--6.74%--sqlite3_bind_int64
+               |          |          |          
+               |          |          |--3.76%--0x7f746f9311b4
+               |          |          |          
+               |          |           --2.98%--pthread_mutex_lock@@GLIBC_2.2.5
+               |          |          
+               |          |--4.06%--sqlite3_exec
+               |          |          sqlite3_step
+               |          |          sqlite3VdbeExec
+               |          |          
+               |          |--3.43%--pthread_mutex_unlock@@GLIBC_2.2.5
+               |          |          
+               |           --2.75%--sqlite3ParseUri
+               |                     0xffffffffa2400c07
+               |                     0xffffffffa23d7e77
+               |                     0xffffffffa16a6059
+               |                     0xffffffffa190e9a8
+               |                     0xffffffffa190e5e5
+               |                     0xffffffffa190c57d
+               |                     0xffffffffa190bd60
+               |                     0xffffffffa190bc4b
+               |                     0xffffffffa190a62c
+               |                     0xffffffffa18c4171
+               |                     0xffffffffa18d027d
+               |                     0xffffffffa18cfd6a
+               |                     0xffffffffa18cfb30
+               |                     0xffffffffc0bc7527
+               |                     0xffffffffa18cf6b6
+               |                     0xffffffffa18c2a2d
+               |                     0xffffffffa18c2938
+               |                     0xffffffffa1988446
+               |                     0xffffffffa1984793
+               |          
+                --0.66%--0xffffffffa2400124
+                          0xffffffffa23d3bf6
+                          0xffffffffa1603ea4
+                          0xffffffffa1cbe1dc
+
+    83.53%     0.00%  sqlite_threadte  sqlite_threadtest_coz_before  [.] worker
+            |
+            ---worker
+               |          
+               |--44.86%--sqlite3_step
+               |          |          
+               |          |--41.99%--sqlite3VdbeExec
+               |          |          |          
+               |          |          |--9.84%--vdbeLeave
+               |          |          |          |          
+               |          |          |          |--5.95%--__GI___lll_lock_wake
+               |          |          |          |          |          
+               |          |          |          |          |--3.01%--0xffffffffa2400225
+               |          |          |          |          |          
+               |          |          |          |           --2.94%--0xffffffffa2400124
+               |          |          |          |                     0xffffffffa23d3bf6
+               |          |          |          |                     0xffffffffa16036a2
+               |          |          |          |                     0xffffffffa1798598
+               |          |          |          |                     0xffffffffa1797ef2
+               |          |          |          |                     0xffffffffa1794390
+               |          |          |          |          
+               |          |          |           --3.89%--pthread_mutex_unlock@@GLIBC_2.2.5
+               |          |          |          
+               |          |          |--9.70%--__GI___lll_lock_wait
+               |          |          |          |          
+               |          |          |          |--3.90%--0xffffffffa2400225
+               |          |          |          |          
+               |          |          |          |--3.02%--0xffffffffa24000a0
+               |          |          |          |          
+               |          |          |           --2.79%--0xffffffffa2400124
+               |          |          |                     0xffffffffa23d3bf6
+               |          |          |                     0xffffffffa16036a2
+               |          |          |                     0xffffffffa1798598
+               |          |          |                     0xffffffffa1797ed9
+               |          |          |                     0xffffffffa1794ee8
+               |          |          |                     0xffffffffa179440c
+               |          |          |          
+               |          |          |--7.14%--btreeLast
+               |          |          |          moveToRoot
+               |          |          |          |          
+               |          |          |           --3.25%--getAndInitPage
+               |          |          |          
+               |          |          |--3.58%--__memset_avx2_unaligned_erms_rtm
+               |          |          |          
+               |          |          |--3.25%--getPageNormal
+               |          |          |          
+               |          |          |--2.86%--pthread_mutex_lock@@GLIBC_2.2.5
+               |          |          |          
+               |          |           --2.67%--btreeBeginTrans
+               |          |          
+               |           --2.87%--allocateCursor
+               |          
+               |--21.69%--sqlite3BtreeOpen
+               |          0xffffffffa2400c07
+               |          0xffffffffa23d7e77
+               |          0xffffffffa16a6059
+               |          0xffffffffa190e9a8
+               |          0xffffffffa190e5e5
+               |          0xffffffffa190c57d
+               |          0xffffffffa190bd60
+               |          0xffffffffa190bc4b
+               |          0xffffffffa190a62c
+               |          |          
+               |          |--18.17%--0xffffffffa18c4171
+               |          |          0xffffffffa18d027d
+               |          |          0xffffffffa18cfd6a
+               |          |          0xffffffffa18cfb30
+               |          |          0xffffffffc0bc7527
+               |          |          0xffffffffa18cf6b6
+               |          |          0xffffffffa18c2a2d
+               |          |          0xffffffffa18c274f
+               |          |          0xffffffffa23e719a
+               |          |          0xffffffffa174217c
+               |          |          0xffffffffa1741fcf
+               |          |          
+               |           --3.52%--0xffffffffa18c3cb3
+               |                     0xffffffffa18c1e5a
+               |                     0xffffffffa23e718b
+               |          
+               |--6.74%--sqlite3_bind_int64
+               |          |          
+               |          |--3.76%--0x7f746f9311b4
+               |          |          
+               |           --2.98%--pthread_mutex_lock@@GLIBC_2.2.5
+               |          
+               |--4.06%--sqlite3_exec
+               |          sqlite3_step
+               |          sqlite3VdbeExec
+               |          
+               |--3.43%--pthread_mutex_unlock@@GLIBC_2.2.5
+               |          
+                --2.75%--sqlite3ParseUri
+                          0xffffffffa2400c07
+                          0xffffffffa23d7e77
+                          0xffffffffa16a6059
+                          0xffffffffa190e9a8
+                          0xffffffffa190e5e5
+                          0xffffffffa190c57d
+                          0xffffffffa190bd60
+                          0xffffffffa190bc4b
+                          0xffffffffa190a62c
+                          0xffffffffa18c4171
+                          0xffffffffa18d027d
+                          0xffffffffa18cfd6a
+                          0xffffffffa18cfb30
+                          0xffffffffc0bc7527
+                          0xffffffffa18cf6b6
+                          0xffffffffa18c2a2d
+                          0xffffffffa18c2938
+                          0xffffffffa1988446
+                          0xffffffffa1984793
+
+    48.92%     0.00%  sqlite_threadte  libsqlite3.so.3.53.1          [.] sqlite3_step
+            |
+            ---sqlite3_step
+               |          
+               |--46.05%--sqlite3VdbeExec
+               |          |          
+               |          |--9.84%--vdbeLeave
+               |          |          |          
+               |          |          |--5.95%--__GI___lll_lock_wake
+               |          |          |          |          
+               |          |          |          |--3.01%--0xffffffffa2400225
+               |          |          |          |          
+               |          |          |           --2.94%--0xffffffffa2400124
+               |          |          |                     0xffffffffa23d3bf6
+               |          |          |                     0xffffffffa16036a2
+               |          |          |                     0xffffffffa1798598
+               |          |          |                     0xffffffffa1797ef2
+               |          |          |                     0xffffffffa1794390
+               |          |          |          
+               |          |           --3.89%--pthread_mutex_unlock@@GLIBC_2.2.5
+               |          |          
+               |          |--9.70%--__GI___lll_lock_wait
+               |          |          |          
+               |          |          |--3.90%--0xffffffffa2400225
+               |          |          |          
+               |          |          |--3.02%--0xffffffffa24000a0
+               |          |          |          
+               |          |           --2.79%--0xffffffffa2400124
+               |          |                     0xffffffffa23d3bf6
+               |          |                     0xffffffffa16036a2
+               |          |                     0xffffffffa1798598
+               |          |                     0xffffffffa1797ed9
+               |          |                     0xffffffffa1794ee8
+               |          |                     0xffffffffa179440c
+               |          |          
+               |          |--7.14%--btreeLast
+               |          |          moveToRoot
+               |          |          |          
+               |          |           --3.25%--getAndInitPage
+               |          |          
+               |          |--3.58%--__memset_avx2_unaligned_erms_rtm
+               |          |          
+               |          |--3.25%--getPageNormal
+               |          |          
+               |          |--2.86%--pthread_mutex_lock@@GLIBC_2.2.5
+               |          |          
+               |           --2.67%--btreeBeginTrans
+               |          
+                --2.87%--allocateCursor
+
+    46.05%     7.00%  sqlite_threadte  libsqlite3.so.3.53.1          [.] sqlite3VdbeExec
+            |          
+            |--39.05%--sqlite3VdbeExec
+            |          |          
+            |          |--9.84%--vdbeLeave
+            |          |          |          
+            |          |          |--5.95%--__GI___lll_lock_wake
+            |          |          |          |          
+            |          |          |          |--3.01%--0xffffffffa2400225
+            |          |          |          |          
+            |          |          |           --2.94%--0xffffffffa2400124
+            |          |          |                     0xffffffffa23d3bf6
+            |          |          |                     0xffffffffa16036a2
+            |          |          |                     0xffffffffa1798598
+            |          |          |                     0xffffffffa1797ef2
+            |          |          |                     0xffffffffa1794390
+            |          |          |          
+            |          |           --3.89%--pthread_mutex_unlock@@GLIBC_2.2.5
+            |          |          
+            |          |--9.70%--__GI___lll_lock_wait
+            |          |          |          
+            |          |          |--3.90%--0xffffffffa2400225
+            |          |          |          
+            |          |          |--3.02%--0xffffffffa24000a0
+            |          |          |          
+            |          |           --2.79%--0xffffffffa2400124
+            |          |                     0xffffffffa23d3bf6
+            |          |                     0xffffffffa16036a2
+            |          |                     0xffffffffa1798598
+            |          |                     0xffffffffa1797ed9
+            |          |                     0xffffffffa1794ee8
+            |          |                     0xffffffffa179440c
+            |          |          
+            |          |--7.14%--btreeLast
+            |          |          moveToRoot
+            |          |          |          
+            |          |           --3.25%--getAndInitPage
+            |          |          
+            |          |--3.58%--__memset_avx2_unaligned_erms_rtm
+            |          |          
+            |          |--3.25%--getPageNormal
+            |          |          
+            |          |--2.86%--pthread_mutex_lock@@GLIBC_2.2.5
+            |          |          
+            |           --2.67%--btreeBeginTrans
+            |          
+             --7.00%--start_thread
+                       worker
+                       |          
+                       |--4.06%--sqlite3_exec
+                       |          sqlite3_step
+                       |          sqlite3VdbeExec
+                       |          
+                        --2.94%--sqlite3_step
+                                  sqlite3VdbeExec
+
+    26.15%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa2400c07
+            |
+            ---0xffffffffa2400c07
+               0xffffffffa23d7e77
+               0xffffffffa16a6059
+               0xffffffffa190e9a8
+               |          
+                --25.73%--0xffffffffa190e5e5
+                          |          
+                          |--24.44%--0xffffffffa190c57d
+                          |          0xffffffffa190bd60
+                          |          0xffffffffa190bc4b
+                          |          0xffffffffa190a62c
+                          |          |          
+                          |          |--20.92%--0xffffffffa18c4171
+                          |          |          0xffffffffa18d027d
+                          |          |          0xffffffffa18cfd6a
+                          |          |          0xffffffffa18cfb30
+                          |          |          0xffffffffc0bc7527
+                          |          |          0xffffffffa18cf6b6
+                          |          |          0xffffffffa18c2a2d
+                          |          |          |          
+                          |          |          |--18.17%--0xffffffffa18c274f
+                          |          |          |          0xffffffffa23e719a
+                          |          |          |          0xffffffffa174217c
+                          |          |          |          0xffffffffa1741fcf
+                          |          |          |          
+                          |          |           --2.75%--0xffffffffa18c2938
+                          |          |                     0xffffffffa1988446
+                          |          |                     0xffffffffa1984793
+                          |          |          
+                          |           --3.52%--0xffffffffa18c3cb3
+                          |                     0xffffffffa18c1e5a
+                          |                     0xffffffffa23e718b
+                          |          
+                           --1.29%--0xffffffffa190c5ba
+                                     0xffffffffa1908122
+                                     0xffffffffa19543fd
+                                     0xffffffffa193244e
+                                     0xffffffffa19310a6
+                                     0xffffffffa1cbd129
+
+    26.15%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa23d7e77
+            |
+            ---0xffffffffa23d7e77
+               0xffffffffa16a6059
+               0xffffffffa190e9a8
+               |          
+                --25.73%--0xffffffffa190e5e5
+                          |          
+                          |--24.44%--0xffffffffa190c57d
+                          |          0xffffffffa190bd60
+                          |          0xffffffffa190bc4b
+                          |          0xffffffffa190a62c
+                          |          |          
+                          |          |--20.92%--0xffffffffa18c4171
+                          |          |          0xffffffffa18d027d
+                          |          |          0xffffffffa18cfd6a
+                          |          |          0xffffffffa18cfb30
+                          |          |          0xffffffffc0bc7527
+                          |          |          0xffffffffa18cf6b6
+                          |          |          0xffffffffa18c2a2d
+                          |          |          |          
+                          |          |          |--18.17%--0xffffffffa18c274f
+                          |          |          |          0xffffffffa23e719a
+                          |          |          |          0xffffffffa174217c
+                          |          |          |          0xffffffffa1741fcf
+                          |          |          |          
+                          |          |           --2.75%--0xffffffffa18c2938
+                          |          |                     0xffffffffa1988446
+                          |          |                     0xffffffffa1984793
+                          |          |          
+                          |           --3.52%--0xffffffffa18c3cb3
+                          |                     0xffffffffa18c1e5a
+                          |                     0xffffffffa23e718b
+                          |          
+                           --1.29%--0xffffffffa190c5ba
+                                     0xffffffffa1908122
+                                     0xffffffffa19543fd
+                                     0xffffffffa193244e
+                                     0xffffffffa19310a6
+                                     0xffffffffa1cbd129
+
+    26.15%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa16a6059
+            |
+            ---0xffffffffa16a6059
+               0xffffffffa190e9a8
+               |          
+                --25.73%--0xffffffffa190e5e5
+                          |          
+                          |--24.44%--0xffffffffa190c57d
+                          |          0xffffffffa190bd60
+                          |          0xffffffffa190bc4b
+                          |          0xffffffffa190a62c
+                          |          |          
+                          |          |--20.92%--0xffffffffa18c4171
+                          |          |          0xffffffffa18d027d
+                          |          |          0xffffffffa18cfd6a
+                          |          |          0xffffffffa18cfb30
+                          |          |          0xffffffffc0bc7527
+                          |          |          0xffffffffa18cf6b6
+                          |          |          0xffffffffa18c2a2d
+                          |          |          |          
+                          |          |          |--18.17%--0xffffffffa18c274f
+                          |          |          |          0xffffffffa23e719a
+                          |          |          |          0xffffffffa174217c
+                          |          |          |          0xffffffffa1741fcf
+                          |          |          |          
+                          |          |           --2.75%--0xffffffffa18c2938
+                          |          |                     0xffffffffa1988446
+                          |          |                     0xffffffffa1984793
+                          |          |          
+                          |           --3.52%--0xffffffffa18c3cb3
+                          |                     0xffffffffa18c1e5a
+                          |                     0xffffffffa23e718b
+                          |          
+                           --1.29%--0xffffffffa190c5ba
+                                     0xffffffffa1908122
+                                     0xffffffffa19543fd
+                                     0xffffffffa193244e
+                                     0xffffffffa19310a6
+                                     0xffffffffa1cbd129
+
+    26.15%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa190e9a8
+            |
+            ---0xffffffffa190e9a8
+               |          
+                --25.73%--0xffffffffa190e5e5
+                          |          
+                          |--24.44%--0xffffffffa190c57d
+                          |          0xffffffffa190bd60
+                          |          0xffffffffa190bc4b
+                          |          0xffffffffa190a62c
+                          |          |          
+                          |          |--20.92%--0xffffffffa18c4171
+                          |          |          0xffffffffa18d027d
+                          |          |          0xffffffffa18cfd6a
+                          |          |          0xffffffffa18cfb30
+                          |          |          0xffffffffc0bc7527
+                          |          |          0xffffffffa18cf6b6
+                          |          |          0xffffffffa18c2a2d
+                          |          |          |          
+                          |          |          |--18.17%--0xffffffffa18c274f
+                          |          |          |          0xffffffffa23e719a
+                          |          |          |          0xffffffffa174217c
+                          |          |          |          0xffffffffa1741fcf
+                          |          |          |          
+                          |          |           --2.75%--0xffffffffa18c2938
+                          |          |                     0xffffffffa1988446
+                          |          |                     0xffffffffa1984793
+                          |          |          
+                          |           --3.52%--0xffffffffa18c3cb3
+                          |                     0xffffffffa18c1e5a
+                          |                     0xffffffffa23e718b
+                          |          
+                           --1.29%--0xffffffffa190c5ba
+                                     0xffffffffa1908122
+                                     0xffffffffa19543fd
+                                     0xffffffffa193244e
+                                     0xffffffffa19310a6
+                                     0xffffffffa1cbd129
+
+    25.73%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa190e5e5
+            |
+            ---0xffffffffa190e5e5
+               |          
+               |--24.44%--0xffffffffa190c57d
+               |          0xffffffffa190bd60
+               |          0xffffffffa190bc4b
+               |          0xffffffffa190a62c
+               |          |          
+               |          |--20.92%--0xffffffffa18c4171
+               |          |          0xffffffffa18d027d
+               |          |          0xffffffffa18cfd6a
+               |          |          0xffffffffa18cfb30
+               |          |          0xffffffffc0bc7527
+               |          |          0xffffffffa18cf6b6
+               |          |          0xffffffffa18c2a2d
+               |          |          |          
+               |          |          |--18.17%--0xffffffffa18c274f
+               |          |          |          0xffffffffa23e719a
+               |          |          |          0xffffffffa174217c
+               |          |          |          0xffffffffa1741fcf
+               |          |          |          
+               |          |           --2.75%--0xffffffffa18c2938
+               |          |                     0xffffffffa1988446
+               |          |                     0xffffffffa1984793
+               |          |          
+               |           --3.52%--0xffffffffa18c3cb3
+               |                     0xffffffffa18c1e5a
+               |                     0xffffffffa23e718b
+               |          
+                --1.29%--0xffffffffa190c5ba
+                          0xffffffffa1908122
+                          0xffffffffa19543fd
+                          0xffffffffa193244e
+                          0xffffffffa19310a6
+                          0xffffffffa1cbd129
+
+    24.44%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa190c57d
+            |
+            ---0xffffffffa190c57d
+               0xffffffffa190bd60
+               0xffffffffa190bc4b
+               0xffffffffa190a62c
+               |          
+               |--20.92%--0xffffffffa18c4171
+               |          0xffffffffa18d027d
+               |          0xffffffffa18cfd6a
+               |          0xffffffffa18cfb30
+               |          0xffffffffc0bc7527
+               |          0xffffffffa18cf6b6
+               |          0xffffffffa18c2a2d
+               |          |          
+               |          |--18.17%--0xffffffffa18c274f
+               |          |          0xffffffffa23e719a
+               |          |          0xffffffffa174217c
+               |          |          0xffffffffa1741fcf
+               |          |          
+               |           --2.75%--0xffffffffa18c2938
+               |                     0xffffffffa1988446
+               |                     0xffffffffa1984793
+               |          
+                --3.52%--0xffffffffa18c3cb3
+                          0xffffffffa18c1e5a
+                          0xffffffffa23e718b
+
+    24.44%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa190bd60
+            |
+            ---0xffffffffa190bd60
+               0xffffffffa190bc4b
+               0xffffffffa190a62c
+               |          
+               |--20.92%--0xffffffffa18c4171
+               |          0xffffffffa18d027d
+               |          0xffffffffa18cfd6a
+               |          0xffffffffa18cfb30
+               |          0xffffffffc0bc7527
+               |          0xffffffffa18cf6b6
+               |          0xffffffffa18c2a2d
+               |          |          
+               |          |--18.17%--0xffffffffa18c274f
+               |          |          0xffffffffa23e719a
+               |          |          0xffffffffa174217c
+               |          |          0xffffffffa1741fcf
+               |          |          
+               |           --2.75%--0xffffffffa18c2938
+               |                     0xffffffffa1988446
+               |                     0xffffffffa1984793
+               |          
+                --3.52%--0xffffffffa18c3cb3
+                          0xffffffffa18c1e5a
+                          0xffffffffa23e718b
+
+    24.44%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa190bc4b
+            |
+            ---0xffffffffa190bc4b
+               0xffffffffa190a62c
+               |          
+               |--20.92%--0xffffffffa18c4171
+               |          0xffffffffa18d027d
+               |          0xffffffffa18cfd6a
+               |          0xffffffffa18cfb30
+               |          0xffffffffc0bc7527
+               |          0xffffffffa18cf6b6
+               |          0xffffffffa18c2a2d
+               |          |          
+               |          |--18.17%--0xffffffffa18c274f
+               |          |          0xffffffffa23e719a
+               |          |          0xffffffffa174217c
+               |          |          0xffffffffa1741fcf
+               |          |          
+               |           --2.75%--0xffffffffa18c2938
+               |                     0xffffffffa1988446
+               |                     0xffffffffa1984793
+               |          
+                --3.52%--0xffffffffa18c3cb3
+                          0xffffffffa18c1e5a
+                          0xffffffffa23e718b
+
+    24.44%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa190a62c
+            |
+            ---0xffffffffa190a62c
+               |          
+               |--20.92%--0xffffffffa18c4171
+               |          0xffffffffa18d027d
+               |          0xffffffffa18cfd6a
+               |          0xffffffffa18cfb30
+               |          0xffffffffc0bc7527
+               |          0xffffffffa18cf6b6
+               |          0xffffffffa18c2a2d
+               |          |          
+               |          |--18.17%--0xffffffffa18c274f
+               |          |          0xffffffffa23e719a
+               |          |          0xffffffffa174217c
+               |          |          0xffffffffa1741fcf
+               |          |          
+               |           --2.75%--0xffffffffa18c2938
+               |                     0xffffffffa1988446
+               |                     0xffffffffa1984793
+               |          
+                --3.52%--0xffffffffa18c3cb3
+                          0xffffffffa18c1e5a
+                          0xffffffffa23e718b
+
+    21.69%     0.00%  sqlite_threadte  libsqlite3.so.3.53.1          [.] sqlite3BtreeOpen
+            |
+            ---sqlite3BtreeOpen
+               0xffffffffa2400c07
+               0xffffffffa23d7e77
+               0xffffffffa16a6059
+               0xffffffffa190e9a8
+               0xffffffffa190e5e5
+               0xffffffffa190c57d
+               0xffffffffa190bd60
+               0xffffffffa190bc4b
+               0xffffffffa190a62c
+               |          
+               |--18.17%--0xffffffffa18c4171
+               |          0xffffffffa18d027d
+               |          0xffffffffa18cfd6a
+               |          0xffffffffa18cfb30
+               |          0xffffffffc0bc7527
+               |          0xffffffffa18cf6b6
+               |          0xffffffffa18c2a2d
+               |          0xffffffffa18c274f
+               |          0xffffffffa23e719a
+               |          0xffffffffa174217c
+               |          0xffffffffa1741fcf
+               |          
+                --3.52%--0xffffffffa18c3cb3
+                          0xffffffffa18c1e5a
+                          0xffffffffa23e718b
+
+    20.92%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18c4171
+            |
+            ---0xffffffffa18c4171
+               0xffffffffa18d027d
+               0xffffffffa18cfd6a
+               0xffffffffa18cfb30
+               0xffffffffc0bc7527
+               0xffffffffa18cf6b6
+               0xffffffffa18c2a2d
+               |          
+               |--18.17%--0xffffffffa18c274f
+               |          0xffffffffa23e719a
+               |          0xffffffffa174217c
+               |          0xffffffffa1741fcf
+               |          
+                --2.75%--0xffffffffa18c2938
+                          0xffffffffa1988446
+                          0xffffffffa1984793
+
+    20.92%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18d027d
+            |
+            ---0xffffffffa18d027d
+               0xffffffffa18cfd6a
+               0xffffffffa18cfb30
+               0xffffffffc0bc7527
+               0xffffffffa18cf6b6
+               0xffffffffa18c2a2d
+               |          
+               |--18.17%--0xffffffffa18c274f
+               |          0xffffffffa23e719a
+               |          0xffffffffa174217c
+               |          0xffffffffa1741fcf
+               |          
+                --2.75%--0xffffffffa18c2938
+                          0xffffffffa1988446
+                          0xffffffffa1984793
+
+    20.92%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18cfd6a
+            |
+            ---0xffffffffa18cfd6a
+               0xffffffffa18cfb30
+               0xffffffffc0bc7527
+               0xffffffffa18cf6b6
+               0xffffffffa18c2a2d
+               |          
+               |--18.17%--0xffffffffa18c274f
+               |          0xffffffffa23e719a
+               |          0xffffffffa174217c
+               |          0xffffffffa1741fcf
+               |          
+                --2.75%--0xffffffffa18c2938
+                          0xffffffffa1988446
+                          0xffffffffa1984793
+
+    20.92%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18cfb30
+            |
+            ---0xffffffffa18cfb30
+               0xffffffffc0bc7527
+               0xffffffffa18cf6b6
+               0xffffffffa18c2a2d
+               |          
+               |--18.17%--0xffffffffa18c274f
+               |          0xffffffffa23e719a
+               |          0xffffffffa174217c
+               |          0xffffffffa1741fcf
+               |          
+                --2.75%--0xffffffffa18c2938
+                          0xffffffffa1988446
+                          0xffffffffa1984793
+
+    20.92%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffc0bc7527
+            |
+            ---0xffffffffc0bc7527
+               0xffffffffa18cf6b6
+               0xffffffffa18c2a2d
+               |          
+               |--18.17%--0xffffffffa18c274f
+               |          0xffffffffa23e719a
+               |          0xffffffffa174217c
+               |          0xffffffffa1741fcf
+               |          
+                --2.75%--0xffffffffa18c2938
+                          0xffffffffa1988446
+                          0xffffffffa1984793
+
+    20.92%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18cf6b6
+            |
+            ---0xffffffffa18cf6b6
+               0xffffffffa18c2a2d
+               |          
+               |--18.17%--0xffffffffa18c274f
+               |          0xffffffffa23e719a
+               |          0xffffffffa174217c
+               |          0xffffffffa1741fcf
+               |          
+                --2.75%--0xffffffffa18c2938
+                          0xffffffffa1988446
+                          0xffffffffa1984793
+
+    20.92%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18c2a2d
+            |
+            ---0xffffffffa18c2a2d
+               |          
+               |--18.17%--0xffffffffa18c274f
+               |          0xffffffffa23e719a
+               |          0xffffffffa174217c
+               |          0xffffffffa1741fcf
+               |          
+                --2.75%--0xffffffffa18c2938
+                          0xffffffffa1988446
+                          0xffffffffa1984793
+
+    18.17%    18.17%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1741fcd
+            |
+            ---start_thread
+               worker
+               sqlite3BtreeOpen
+               0xffffffffa2400c07
+               0xffffffffa23d7e77
+               0xffffffffa16a6059
+               0xffffffffa190e9a8
+               0xffffffffa190e5e5
+               0xffffffffa190c57d
+               0xffffffffa190bd60
+               0xffffffffa190bc4b
+               0xffffffffa190a62c
+               0xffffffffa18c4171
+               0xffffffffa18d027d
+               0xffffffffa18cfd6a
+               0xffffffffa18cfb30
+               0xffffffffc0bc7527
+               0xffffffffa18cf6b6
+               0xffffffffa18c2a2d
+               0xffffffffa18c274f
+               0xffffffffa23e719a
+               0xffffffffa174217c
+               0xffffffffa1741fcf
+
+    18.17%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18c274f
+            |
+            ---0xffffffffa18c274f
+               0xffffffffa23e719a
+               0xffffffffa174217c
+               0xffffffffa1741fcf
+
+    18.17%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa23e719a
+            |
+            ---0xffffffffa23e719a
+               0xffffffffa174217c
+               0xffffffffa1741fcf
+
+    18.17%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa174217c
+            |
+            ---0xffffffffa174217c
+               0xffffffffa1741fcf
+
+    18.17%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1741fcf
+            |
+            ---0xffffffffa1741fcf
+
+    12.97%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa2400124
+            |
+            ---0xffffffffa2400124
+               0xffffffffa23d3bf6
+               |          
+               |--6.04%--0xffffffffa16036a2
+               |          0xffffffffa1798598
+               |          |          
+               |          |--3.10%--0xffffffffa1797ed9
+               |          |          |          
+               |          |           --2.79%--0xffffffffa1794ee8
+               |          |                     0xffffffffa179440c
+               |          |          
+               |           --2.94%--0xffffffffa1797ef2
+               |                     0xffffffffa1794390
+               |          
+               |--4.48%--0xffffffffa1604101
+               |          0xffffffffa19a814c
+               |          0xffffffffa19a80f6
+               |          0xffffffffa19a7b8a
+               |          0xffffffffa19b5f4f
+               |          0xffffffffa19b5d2f
+               |          0xffffffffa19b222e
+               |          0xffffffffa19b1bff
+               |          0xffffffffa19b0e10
+               |          0xffffffffa19b064c
+               |          0xffffffffc0bc75d5
+               |          
+               |--1.79%--0xffffffffa1602ea0
+               |          0xffffffffa19aaee7
+               |          0xffffffffa19aabc8
+               |          0xffffffffa19aa87e
+               |          0xffffffffa19aa781
+               |          0xffffffffa19aa071
+               |          0xffffffffa19a9e91
+               |          0xffffffffa1a25c6f
+               |          0xffffffffa1a24f17
+               |          0xffffffffa18e8b7d
+               |          0xffffffffa18e8ab8
+               |          0xffffffffa1917fd3
+               |          0xffffffffa1917c17
+               |          0xffffffffa191784f
+               |          0xffffffffa18b2560
+               |          0xffffffffa18a217d
+               |          0xffffffffa1cc0b5b
+               |          
+                --0.66%--0xffffffffa1603ea4
+                          0xffffffffa1cbe1dc
+
+    12.97%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa23d3bf6
+            |
+            ---0xffffffffa23d3bf6
+               |          
+               |--6.04%--0xffffffffa16036a2
+               |          0xffffffffa1798598
+               |          |          
+               |          |--3.10%--0xffffffffa1797ed9
+               |          |          |          
+               |          |           --2.79%--0xffffffffa1794ee8
+               |          |                     0xffffffffa179440c
+               |          |          
+               |           --2.94%--0xffffffffa1797ef2
+               |                     0xffffffffa1794390
+               |          
+               |--4.48%--0xffffffffa1604101
+               |          0xffffffffa19a814c
+               |          0xffffffffa19a80f6
+               |          0xffffffffa19a7b8a
+               |          0xffffffffa19b5f4f
+               |          0xffffffffa19b5d2f
+               |          0xffffffffa19b222e
+               |          0xffffffffa19b1bff
+               |          0xffffffffa19b0e10
+               |          0xffffffffa19b064c
+               |          0xffffffffc0bc75d5
+               |          
+               |--1.79%--0xffffffffa1602ea0
+               |          0xffffffffa19aaee7
+               |          0xffffffffa19aabc8
+               |          0xffffffffa19aa87e
+               |          0xffffffffa19aa781
+               |          0xffffffffa19aa071
+               |          0xffffffffa19a9e91
+               |          0xffffffffa1a25c6f
+               |          0xffffffffa1a24f17
+               |          0xffffffffa18e8b7d
+               |          0xffffffffa18e8ab8
+               |          0xffffffffa1917fd3
+               |          0xffffffffa1917c17
+               |          0xffffffffa191784f
+               |          0xffffffffa18b2560
+               |          0xffffffffa18a217d
+               |          0xffffffffa1cc0b5b
+               |          
+                --0.66%--0xffffffffa1603ea4
+                          0xffffffffa1cbe1dc
+
+     9.84%     0.00%  sqlite_threadte  libsqlite3.so.3.53.1          [.] vdbeLeave
+            |
+            ---vdbeLeave
+               |          
+               |--5.95%--__GI___lll_lock_wake
+               |          |          
+               |          |--3.01%--0xffffffffa2400225
+               |          |          
+               |           --2.94%--0xffffffffa2400124
+               |                     0xffffffffa23d3bf6
+               |                     0xffffffffa16036a2
+               |                     0xffffffffa1798598
+               |                     0xffffffffa1797ef2
+               |                     0xffffffffa1794390
+               |          
+                --3.89%--pthread_mutex_unlock@@GLIBC_2.2.5
+
+     9.70%     0.00%  sqlite_threadte  libc.so.6                     [.] __GI___lll_lock_wait
+            |
+            ---__GI___lll_lock_wait
+               |          
+               |--3.90%--0xffffffffa2400225
+               |          
+               |--3.02%--0xffffffffa24000a0
+               |          
+                --2.79%--0xffffffffa2400124
+                          0xffffffffa23d3bf6
+                          0xffffffffa16036a2
+                          0xffffffffa1798598
+                          0xffffffffa1797ed9
+                          0xffffffffa1794ee8
+                          0xffffffffa179440c
+
+     7.32%     3.43%  sqlite_threadte  libc.so.6                     [.] pthread_mutex_unlock@@GLIBC_2.2.5
+            |          
+            |--3.89%--pthread_mutex_unlock@@GLIBC_2.2.5
+            |          
+             --3.43%--start_thread
+                       worker
+                       pthread_mutex_unlock@@GLIBC_2.2.5
+
+     7.14%     3.90%  sqlite_threadte  libsqlite3.so.3.53.1          [.] moveToRoot
+            |          
+            |--3.90%--start_thread
+            |          worker
+            |          sqlite3_step
+            |          sqlite3VdbeExec
+            |          btreeLast
+            |          moveToRoot
+            |          
+             --3.25%--moveToRoot
+                       getAndInitPage
+
+     7.14%     0.00%  sqlite_threadte  libsqlite3.so.3.53.1          [.] btreeLast
+            |
+            ---btreeLast
+               moveToRoot
+               |          
+                --3.25%--getAndInitPage
+
+     6.91%     6.91%  sqlite_threadte  [unknown]                     [k] 0xffffffffa240021e
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               sqlite3VdbeExec
+               |          
+               |--3.90%--__GI___lll_lock_wait
+               |          0xffffffffa2400225
+               |          
+                --3.01%--vdbeLeave
+                          __GI___lll_lock_wake
+                          0xffffffffa2400225
+
+     6.91%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa2400225
+            |
+            ---0xffffffffa2400225
+
+     6.74%     0.00%  sqlite_threadte  libsqlite3.so.3.53.1          [.] sqlite3_bind_int64
+            |
+            ---sqlite3_bind_int64
+               |          
+               |--3.76%--0x7f746f9311b4
+               |          
+                --2.98%--pthread_mutex_lock@@GLIBC_2.2.5
+
+     6.04%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa16036a2
+            |
+            ---0xffffffffa16036a2
+               0xffffffffa1798598
+               |          
+               |--3.10%--0xffffffffa1797ed9
+               |          |          
+               |           --2.79%--0xffffffffa1794ee8
+               |                     0xffffffffa179440c
+               |          
+                --2.94%--0xffffffffa1797ef2
+                          0xffffffffa1794390
+
+     6.04%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1798598
+            |
+            ---0xffffffffa1798598
+               |          
+               |--3.10%--0xffffffffa1797ed9
+               |          |          
+               |           --2.79%--0xffffffffa1794ee8
+               |                     0xffffffffa179440c
+               |          
+                --2.94%--0xffffffffa1797ef2
+                          0xffffffffa1794390
+
+     5.95%     0.00%  sqlite_threadte  libc.so.6                     [.] __GI___lll_lock_wake
+            |
+            ---__GI___lll_lock_wake
+               |          
+               |--3.01%--0xffffffffa2400225
+               |          
+                --2.94%--0xffffffffa2400124
+                          0xffffffffa23d3bf6
+                          0xffffffffa16036a2
+                          0xffffffffa1798598
+                          0xffffffffa1797ef2
+                          0xffffffffa1794390
+
+     5.84%     5.84%  sqlite_threadte  libc.so.6                     [.] pthread_mutex_lock@@GLIBC_2.2.5
+            |
+            ---start_thread
+               worker
+               |          
+               |--2.98%--sqlite3_bind_int64
+               |          pthread_mutex_lock@@GLIBC_2.2.5
+               |          
+                --2.86%--sqlite3_step
+                          sqlite3VdbeExec
+                          pthread_mutex_lock@@GLIBC_2.2.5
+
+     4.54%     4.54%  sqlite_threadte  ld-linux-x86-64.so.2          [.] strcmp
+            |
+            ---strcmp
+
+     4.48%     4.48%  sqlite_threadte  [unknown]                     [k] 0xffffffffc0bc75d0
+            |
+            ---_dl_map_object
+               fstatat64
+               0xffffffffa2400124
+               0xffffffffa23d3bf6
+               0xffffffffa1604101
+               0xffffffffa19a814c
+               0xffffffffa19a80f6
+               0xffffffffa19a7b8a
+               0xffffffffa19b5f4f
+               0xffffffffa19b5d2f
+               0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  ld-linux-x86-64.so.2          [.] _dl_map_object
+            |
+            ---_dl_map_object
+               fstatat64
+               0xffffffffa2400124
+               0xffffffffa23d3bf6
+               0xffffffffa1604101
+               0xffffffffa19a814c
+               0xffffffffa19a80f6
+               0xffffffffa19a7b8a
+               0xffffffffa19b5f4f
+               0xffffffffa19b5d2f
+               0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  ld-linux-x86-64.so.2          [.] fstatat64
+            |
+            ---fstatat64
+               0xffffffffa2400124
+               0xffffffffa23d3bf6
+               0xffffffffa1604101
+               0xffffffffa19a814c
+               0xffffffffa19a80f6
+               0xffffffffa19a7b8a
+               0xffffffffa19b5f4f
+               0xffffffffa19b5d2f
+               0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1604101
+            |
+            ---0xffffffffa1604101
+               0xffffffffa19a814c
+               0xffffffffa19a80f6
+               0xffffffffa19a7b8a
+               0xffffffffa19b5f4f
+               0xffffffffa19b5d2f
+               0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19a814c
+            |
+            ---0xffffffffa19a814c
+               0xffffffffa19a80f6
+               0xffffffffa19a7b8a
+               0xffffffffa19b5f4f
+               0xffffffffa19b5d2f
+               0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19a80f6
+            |
+            ---0xffffffffa19a80f6
+               0xffffffffa19a7b8a
+               0xffffffffa19b5f4f
+               0xffffffffa19b5d2f
+               0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19a7b8a
+            |
+            ---0xffffffffa19a7b8a
+               0xffffffffa19b5f4f
+               0xffffffffa19b5d2f
+               0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19b5f4f
+            |
+            ---0xffffffffa19b5f4f
+               0xffffffffa19b5d2f
+               0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19b5d2f
+            |
+            ---0xffffffffa19b5d2f
+               0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19b222e
+            |
+            ---0xffffffffa19b222e
+               0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19b1bff
+            |
+            ---0xffffffffa19b1bff
+               0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19b0e10
+            |
+            ---0xffffffffa19b0e10
+               0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19b064c
+            |
+            ---0xffffffffa19b064c
+               0xffffffffc0bc75d5
+
+     4.48%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffc0bc75d5
+            |
+            ---0xffffffffc0bc75d5
+
+     4.06%     0.00%  sqlite_threadte  libsqlite3.so.3.53.1          [.] sqlite3_exec
+            |
+            ---sqlite3_exec
+               sqlite3_step
+               sqlite3VdbeExec
+
+     3.89%     3.89%  sqlite_threadte  libsqlite3.so.3.53.1          [.] 0x0000000000010104
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               sqlite3VdbeExec
+               vdbeLeave
+               pthread_mutex_unlock@@GLIBC_2.2.5
+
+     3.76%     3.76%  sqlite_threadte  libsqlite3.so.3.53.1          [.] 0x00000000000101b0
+            |
+            ---start_thread
+               worker
+               sqlite3_bind_int64
+               0x7f746f9311b4
+
+     3.76%     0.00%  sqlite_threadte  libsqlite3.so.3.53.1          [.] 0x00007f746f9311b4
+            |
+            ---0x7f746f9311b4
+
+     3.58%     3.58%  sqlite_threadte  libc.so.6                     [.] __memset_avx2_unaligned_erms_rtm
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               sqlite3VdbeExec
+               __memset_avx2_unaligned_erms_rtm
+
+     3.52%     3.52%  sqlite_threadte  [unknown]                     [k] 0xffffffffa23e7187
+            |
+            ---start_thread
+               worker
+               sqlite3BtreeOpen
+               0xffffffffa2400c07
+               0xffffffffa23d7e77
+               0xffffffffa16a6059
+               0xffffffffa190e9a8
+               0xffffffffa190e5e5
+               0xffffffffa190c57d
+               0xffffffffa190bd60
+               0xffffffffa190bc4b
+               0xffffffffa190a62c
+               0xffffffffa18c3cb3
+               0xffffffffa18c1e5a
+               0xffffffffa23e718b
+
+     3.52%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18c3cb3
+            |
+            ---0xffffffffa18c3cb3
+               0xffffffffa18c1e5a
+               0xffffffffa23e718b
+
+     3.52%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18c1e5a
+            |
+            ---0xffffffffa18c1e5a
+               0xffffffffa23e718b
+
+     3.52%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa23e718b
+            |
+            ---0xffffffffa23e718b
+
+     3.25%     3.25%  sqlite_threadte  libsqlite3.so.3.53.1          [.] getAndInitPage
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               sqlite3VdbeExec
+               btreeLast
+               moveToRoot
+               getAndInitPage
+
+     3.25%     3.25%  sqlite_threadte  libsqlite3.so.3.53.1          [.] getPageNormal
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               sqlite3VdbeExec
+               getPageNormal
+
+     3.10%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1797ed9
+            |
+            ---0xffffffffa1797ed9
+               |          
+                --2.79%--0xffffffffa1794ee8
+                          0xffffffffa179440c
+
+     3.02%     3.02%  sqlite_threadte  [unknown]                     [k] 0xffffffffa240009d
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               sqlite3VdbeExec
+               __GI___lll_lock_wait
+               0xffffffffa24000a0
+
+     3.02%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa24000a0
+            |
+            ---0xffffffffa24000a0
+
+     2.94%     2.94%  sqlite_threadte  [unknown]                     [k] 0xffffffffa17954c7
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               sqlite3VdbeExec
+               vdbeLeave
+               __GI___lll_lock_wake
+               0xffffffffa2400124
+               0xffffffffa23d3bf6
+               0xffffffffa16036a2
+               0xffffffffa1798598
+               0xffffffffa1797ef2
+               0xffffffffa1794390
+
+     2.94%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1797ef2
+            |
+            ---0xffffffffa1797ef2
+               0xffffffffa1794390
+
+     2.94%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1794390
+            |
+            ---0xffffffffa1794390
+
+     2.87%     2.87%  sqlite_threadte  libsqlite3.so.3.53.1          [.] allocateCursor
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               allocateCursor
+
+     2.79%     2.79%  sqlite_threadte  [unknown]                     [k] 0xffffffffa179440a
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               sqlite3VdbeExec
+               __GI___lll_lock_wait
+               0xffffffffa2400124
+               0xffffffffa23d3bf6
+               0xffffffffa16036a2
+               0xffffffffa1798598
+               0xffffffffa1797ed9
+               0xffffffffa1794ee8
+               0xffffffffa179440c
+
+     2.79%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1794ee8
+            |
+            ---0xffffffffa1794ee8
+               0xffffffffa179440c
+
+     2.79%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa179440c
+            |
+            ---0xffffffffa179440c
+
+     2.75%     2.75%  sqlite_threadte  [unknown]                     [k] 0xffffffffa198485d
+            |
+            ---start_thread
+               worker
+               sqlite3ParseUri
+               0xffffffffa2400c07
+               0xffffffffa23d7e77
+               0xffffffffa16a6059
+               0xffffffffa190e9a8
+               0xffffffffa190e5e5
+               0xffffffffa190c57d
+               0xffffffffa190bd60
+               0xffffffffa190bc4b
+               0xffffffffa190a62c
+               0xffffffffa18c4171
+               0xffffffffa18d027d
+               0xffffffffa18cfd6a
+               0xffffffffa18cfb30
+               0xffffffffc0bc7527
+               0xffffffffa18cf6b6
+               0xffffffffa18c2a2d
+               0xffffffffa18c2938
+               0xffffffffa1988446
+               0xffffffffa1984793
+
+     2.75%     0.00%  sqlite_threadte  libsqlite3.so.3.53.1          [.] sqlite3ParseUri
+            |
+            ---sqlite3ParseUri
+               0xffffffffa2400c07
+               0xffffffffa23d7e77
+               0xffffffffa16a6059
+               0xffffffffa190e9a8
+               0xffffffffa190e5e5
+               0xffffffffa190c57d
+               0xffffffffa190bd60
+               0xffffffffa190bc4b
+               0xffffffffa190a62c
+               0xffffffffa18c4171
+               0xffffffffa18d027d
+               0xffffffffa18cfd6a
+               0xffffffffa18cfb30
+               0xffffffffc0bc7527
+               0xffffffffa18cf6b6
+               0xffffffffa18c2a2d
+               0xffffffffa18c2938
+               0xffffffffa1988446
+               0xffffffffa1984793
+
+     2.75%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18c2938
+            |
+            ---0xffffffffa18c2938
+               0xffffffffa1988446
+               0xffffffffa1984793
+
+     2.75%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1988446
+            |
+            ---0xffffffffa1988446
+               0xffffffffa1984793
+
+     2.75%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1984793
+            |
+            ---0xffffffffa1984793
+
+     2.67%     2.67%  sqlite_threadte  libsqlite3.so.3.53.1          [.] btreeBeginTrans
+            |
+            ---start_thread
+               worker
+               sqlite3_step
+               sqlite3VdbeExec
+               btreeBeginTrans
+
+     2.67%     2.67%  sqlite_threadte  libc.so.6                     [.] pthread_mutex_trylock@@GLIBC_2.34
+            |
+            ---0
+               pthread_mutex_trylock@@GLIBC_2.34
+
+     2.67%     0.00%  sqlite_threadte  [unknown]                     [.] 0000000000000000
+            |
+            ---0
+               pthread_mutex_trylock@@GLIBC_2.34
+
+     1.83%     0.00%  sqlite_threadte  libc.so.6                     [.] clone3
+            |
+            ---clone3
+               |          
+                --1.71%--0xffffffffa2400c07
+                          0xffffffffa23d7e77
+                          0xffffffffa16a6059
+                          0xffffffffa190e9a8
+                          |          
+                           --1.29%--0xffffffffa190e5e5
+                                     0xffffffffa190c5ba
+                                     0xffffffffa1908122
+                                     0xffffffffa19543fd
+                                     0xffffffffa193244e
+                                     0xffffffffa19310a6
+                                     0xffffffffa1cbd129
+
+     1.79%     1.79%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1cc0b59
+            |
+            ---0x7ff36a72708b
+               0xffffffffa2400124
+               0xffffffffa23d3bf6
+               0xffffffffa1602ea0
+               0xffffffffa19aaee7
+               0xffffffffa19aabc8
+               0xffffffffa19aa87e
+               0xffffffffa19aa781
+               0xffffffffa19aa071
+               0xffffffffa19a9e91
+               0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0x00007ff36a72708b
+            |
+            ---0x7ff36a72708b
+               0xffffffffa2400124
+               0xffffffffa23d3bf6
+               0xffffffffa1602ea0
+               0xffffffffa19aaee7
+               0xffffffffa19aabc8
+               0xffffffffa19aa87e
+               0xffffffffa19aa781
+               0xffffffffa19aa071
+               0xffffffffa19a9e91
+               0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1602ea0
+            |
+            ---0xffffffffa1602ea0
+               0xffffffffa19aaee7
+               0xffffffffa19aabc8
+               0xffffffffa19aa87e
+               0xffffffffa19aa781
+               0xffffffffa19aa071
+               0xffffffffa19a9e91
+               0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa19aaee7
+            |
+            ---0xffffffffa19aaee7
+               0xffffffffa19aabc8
+               0xffffffffa19aa87e
+               0xffffffffa19aa781
+               0xffffffffa19aa071
+               0xffffffffa19a9e91
+               0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa19aabc8
+            |
+            ---0xffffffffa19aabc8
+               0xffffffffa19aa87e
+               0xffffffffa19aa781
+               0xffffffffa19aa071
+               0xffffffffa19a9e91
+               0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa19aa87e
+            |
+            ---0xffffffffa19aa87e
+               0xffffffffa19aa781
+               0xffffffffa19aa071
+               0xffffffffa19a9e91
+               0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa19aa781
+            |
+            ---0xffffffffa19aa781
+               0xffffffffa19aa071
+               0xffffffffa19a9e91
+               0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa19aa071
+            |
+            ---0xffffffffa19aa071
+               0xffffffffa19a9e91
+               0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa19a9e91
+            |
+            ---0xffffffffa19a9e91
+               0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1a25c6f
+            |
+            ---0xffffffffa1a25c6f
+               0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1a24f17
+            |
+            ---0xffffffffa1a24f17
+               0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa18e8b7d
+            |
+            ---0xffffffffa18e8b7d
+               0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa18e8ab8
+            |
+            ---0xffffffffa18e8ab8
+               0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1917fd3
+            |
+            ---0xffffffffa1917fd3
+               0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1917c17
+            |
+            ---0xffffffffa1917c17
+               0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa191784f
+            |
+            ---0xffffffffa191784f
+               0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa18b2560
+            |
+            ---0xffffffffa18b2560
+               0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa18a217d
+            |
+            ---0xffffffffa18a217d
+               0xffffffffa1cc0b5b
+
+     1.79%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1cc0b5b
+            |
+            ---0xffffffffa1cc0b5b
+
+     1.29%     1.29%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1cbd127
+            |
+            ---clone3
+               0xffffffffa2400c07
+               0xffffffffa23d7e77
+               0xffffffffa16a6059
+               0xffffffffa190e9a8
+               0xffffffffa190e5e5
+               0xffffffffa190c5ba
+               0xffffffffa1908122
+               0xffffffffa19543fd
+               0xffffffffa193244e
+               0xffffffffa19310a6
+               0xffffffffa1cbd129
+
+     1.29%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa190c5ba
+            |
+            ---0xffffffffa190c5ba
+               0xffffffffa1908122
+               0xffffffffa19543fd
+               0xffffffffa193244e
+               0xffffffffa19310a6
+               0xffffffffa1cbd129
+
+     1.29%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1908122
+            |
+            ---0xffffffffa1908122
+               0xffffffffa19543fd
+               0xffffffffa193244e
+               0xffffffffa19310a6
+               0xffffffffa1cbd129
+
+     1.29%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19543fd
+            |
+            ---0xffffffffa19543fd
+               0xffffffffa193244e
+               0xffffffffa19310a6
+               0xffffffffa1cbd129
+
+     1.29%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa193244e
+            |
+            ---0xffffffffa193244e
+               0xffffffffa19310a6
+               0xffffffffa1cbd129
+
+     1.29%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa19310a6
+            |
+            ---0xffffffffa19310a6
+               0xffffffffa1cbd129
+
+     1.29%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1cbd129
+            |
+            ---0xffffffffa1cbd129
+
+     0.66%     0.66%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1cbe1d9
+            |
+            ---start_thread
+               0xffffffffa2400124
+               0xffffffffa23d3bf6
+               0xffffffffa1603ea4
+               0xffffffffa1cbe1dc
+
+     0.66%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1603ea4
+            |
+            ---0xffffffffa1603ea4
+               0xffffffffa1cbe1dc
+
+     0.66%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1cbe1dc
+            |
+            ---0xffffffffa1cbe1dc
+
+     0.42%     0.42%  sqlite_threadte  [unknown]                     [k] 0xffffffffa190e2aa
+     0.42%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa190e2ae
+     0.31%     0.00%  sqlite_threadte  libc.so.6                     [.] __GI___futex_abstimed_wait_cancelable64
+     0.29%     0.29%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1794e34
+     0.29%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1794e39
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0x00007ff36a72708b
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa2400124
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa23d3bf6
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa1602ea0
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa19aaee7
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa19aabc8
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa19aa87e
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa19aa781
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa19aa071
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa19a9e91
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa1a258e0
+     0.18%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa19abada
+     0.17%     0.17%  perf-exec        [unknown]                     [k] 0xffffffffa18b200a
+     0.17%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa18b200d
+     0.13%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1602638
+     0.13%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa170c891
+     0.13%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1704257
+     0.13%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa18ac83c
+     0.08%     0.08%  sqlite_threadte  [unknown]                     [k] 0xffffffffa16aa114
+     0.04%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa160d2d8
+     0.04%     0.04%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1dc9156
+     0.03%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa160d2d4
+     0.03%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1794f05
+     0.03%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1794d97
+     0.03%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa23e14b9
+     0.03%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa23e1116
+     0.03%     0.00%  sqlite_threadte  [unknown]                     [.] 0xffffffffa1703f06
+     0.03%     0.03%  sqlite_threadte  [unknown]                     [k] 0xffffffffa16aa0ec
+     0.02%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa18b21ba
+     0.02%     0.02%  perf-exec        [unknown]                     [k] 0xffffffffa1d47046
+     0.01%     0.01%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1690a70
+     0.00%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1690a72
+     0.00%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa1690a72
+     0.00%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa2601f90
+     0.00%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa1614efe
+     0.00%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa161697a
+     0.00%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa1616940
+     0.00%     0.00%  perf-exec        [unknown]                     [k] 0xffffffffa18b21b4
+     0.00%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa160d2d2
+     0.00%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa160d2d6
+     0.00%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa160d2d9
+     0.00%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1616954
+     0.00%     0.00%  sqlite_threadte  [unknown]                     [k] 0xffffffffa1703f05
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

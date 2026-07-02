@@ -1,0 +1,17 @@
+
+ Performance counter stats for './blocking 768 3 8':
+
+           1362.28 msec task-clock                #    0.998 CPUs utilized          
+        3687834250      L1-dcache-loads           #    2.707 G/sec                    (66.53%)
+          51876329      L1-dcache-load-misses     #    1.41% of all L1-dcache accesses  (66.53%)
+            677693      LLC-loads                 #  497.470 K/sec                    (66.53%)
+              7341      LLC-load-misses           #    1.08% of all LL-cache accesses  (66.73%)
+        3672186197      dTLB-loads                #    2.696 G/sec                    (66.94%)
+            125391      dTLB-load-misses          #    0.00% of all dTLB cache accesses  (66.74%)
+
+       1.365673088 seconds time elapsed
+
+       1.351131000 seconds user
+       0.011992000 seconds sys
+
+

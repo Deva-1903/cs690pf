@@ -1,0 +1,40 @@
+SQLite O2/O3 robustness diagnostics
+Generated: 2026-05-08T20:17:18.309913-04:00
+Input CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_o2_o3_padding_runs.csv
+Robustness CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_o2_o3_robustness.csv
+
+Sign of conclusion across paddings:
+  mean ratios:        O3 always faster (ratio > 1)
+  median ratios:      ratio crosses 1 -- conclusion FLIPS across paddings
+  10% trimmed ratios: O3 always faster (ratio > 1)
+  Conclusion sign agrees across mean / median / trimmed? no
+
+Magnitude of O3 speedup over O2 (in %, where positive means O3 is faster):
+  mean:        min=+0.36% max=+5.52% span=5.16pp
+  median:      min=-0.39% max=+5.02% span=5.40pp
+  trimmed10:   min=+0.34% max=+5.46% span=5.12pp
+
+Mean ratio: smallest at padding 64 = 1.0036; largest at padding 8192 = 1.0552.
+Median ratio: smallest at padding 0 = 0.9961; largest at padding 16384 = 1.0502.
+
+Total 1.5*IQR outliers across paddings: O2=22, O3=11.
+
+Per-padding ratio breakdown (mean / median / trimmed10):
+  pad=     0 mean=1.0126 median=0.9961 tm10=1.0034 o2_outliers=9 o3_outliers=0
+  pad=    64 mean=1.0036 median=1.0012 tm10=1.0035 o2_outliers=0 o3_outliers=0
+  pad=   128 mean=1.0100 median=1.0209 tm10=1.0104 o2_outliers=0 o3_outliers=0
+  pad=   256 mean=1.0118 median=1.0263 tm10=1.0128 o2_outliers=0 o3_outliers=0
+  pad=   512 mean=1.0085 median=1.0252 tm10=1.0094 o2_outliers=2 o3_outliers=0
+  pad=  1024 mean=1.0272 median=1.0273 tm10=1.0274 o2_outliers=1 o3_outliers=2
+  pad=  2048 mean=1.0330 median=1.0267 tm10=1.0291 o2_outliers=10 o3_outliers=1
+  pad=  4096 mean=1.0545 median=1.0402 tm10=1.0536 o2_outliers=0 o3_outliers=0
+  pad=  8192 mean=1.0552 median=1.0424 tm10=1.0546 o2_outliers=0 o3_outliers=3
+  pad= 16384 mean=1.0520 median=1.0502 tm10=1.0539 o2_outliers=0 o3_outliers=5
+
+Interpretation guidance:
+  Report the median- and trimmed-mean ratio span as the primary Mytkowicz-style result.
+  The conclusion sign (does O3 beat O2?) is robust if all three metrics agree;
+  the magnitude span (max - min) across paddings is the layout-sensitivity headline.
+
+WARNING: the O3-vs-O2 conclusion sign disagrees across mean / median / trimmed estimators.
+Treat the sign as estimator-dependent, not a clean win for either flag.

@@ -1,0 +1,9 @@
+Falling back to system sqlite3 headers/library. This is documented, but local amalgamation is preferred.
+Falling back to system sqlite3 headers/library. This is documented, but local amalgamation is preferred.
+Falling back to system sqlite3 headers/library. This is documented, but local amalgamation is preferred.
+Falling back to system sqlite3 headers/library. This is documented, but local amalgamation is preferred.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  3 3198k    3  112k    0     0   219k      0  0:00:14 --:--:--  0:00:14  219k100 3198k  100 3198k    0     0  5089k      0 --:--:-- --:--:-- --:--:-- 5085k
+Using existing local SQLite source: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/sqlite-autoconf-3530100
+Using existing local SQLite source: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/sqlite-autoconf-3530100

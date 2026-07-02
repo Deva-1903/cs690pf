@@ -1,0 +1,80 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 59  of event 'cycles'
+# Event count (approx.): 48501803
+#
+# Overhead  Shared Object         Symbol                                 IPC   [IPC Coverage]
+# ........  ....................  .....................................  ....................
+#
+    18.17%  [unknown]             [k] 0xffffffffa1741fcd                 -      -            
+            |
+            ---0xffffffffa1741fcf
+               0xffffffffa174217c
+               0xffffffffa23e719a
+               0xffffffffa18c274f
+               0xffffffffa18c2a2d
+               0xffffffffa18cf6b6
+               0xffffffffc0bc7527
+               0xffffffffa18cfb30
+               0xffffffffa18cfd6a
+               0xffffffffa18d027d
+               0xffffffffa18c4171
+               0xffffffffa190a62c
+               0xffffffffa190bc4b
+               0xffffffffa190bd60
+               0xffffffffa190c57d
+               0xffffffffa190e5e5
+               0xffffffffa190e9a8
+               0xffffffffa16a6059
+               0xffffffffa23d7e77
+               0xffffffffa2400c07
+               sqlite3BtreeOpen
+               worker
+               start_thread
+
+     7.00%  libsqlite3.so.3.53.1  [.] sqlite3VdbeExec                    -      -            
+            |
+            ---sqlite3VdbeExec
+               sqlite3_step
+               |          
+               |--4.06%--sqlite3_exec
+               |          worker
+               |          start_thread
+               |          
+                --2.94%--worker
+                          start_thread
+
+     6.91%  [unknown]             [k] 0xffffffffa240021e                 -      -            
+            |
+            ---0xffffffffa2400225
+               |          
+               |--3.90%--__GI___lll_lock_wait
+               |          sqlite3VdbeExec
+               |          sqlite3_step
+               |          worker
+               |          start_thread
+               |          
+                --3.01%--__GI___lll_lock_wake
+                          vdbeLeave
+                          sqlite3VdbeExec
+                          sqlite3_step
+                          worker
+                          start_thread
+
+     5.84%  libc.so.6             [.] pthread_mutex_lock@@GLIBC_2.2.5    -      -            
+            |
+            ---pthread_mutex_lock@@GLIBC_2.2.5
+               |          
+               |--2.98%--sqlite3_bind_int64
+               |          worker
+               |          start_thread
+               |          
+                --2.86%--sqlite3VdbeExec
+                          sqlite3_step
+                          worker
+                          start_thread
+
+     4.54%  ld-linux-x86-64.so.2  [.] strcmp                             -      -            

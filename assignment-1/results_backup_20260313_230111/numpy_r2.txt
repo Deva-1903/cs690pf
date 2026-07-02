@@ -1,0 +1,17 @@
+
+ Performance counter stats for 'python3 numpy.py 768 3':
+
+            950.61 msec task-clock                #    0.997 CPUs utilized          
+        2872584388      L1-dcache-loads           #    3.022 G/sec                    (66.34%)
+         180158818      L1-dcache-load-misses     #    6.27% of all L1-dcache accesses  (66.34%)
+           2956844      LLC-loads                 #    3.110 M/sec                    (66.43%)
+            134875      LLC-load-misses           #    4.56% of all LL-cache accesses  (66.93%)
+        2832693393      dTLB-loads                #    2.980 G/sec                    (67.23%)
+            330289      dTLB-load-misses          #    0.01% of all dTLB cache accesses  (66.73%)
+
+       0.953834093 seconds time elapsed
+
+       0.921121000 seconds user
+       0.031900000 seconds sys
+
+

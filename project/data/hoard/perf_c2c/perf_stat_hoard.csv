@@ -1,0 +1,8 @@
+# started on Thu May  7 15:13:33 2026
+
+649883117,,cycles,205425304,67.26,,
+985910029,,instructions,251553694,82.07,1.52,insn per cycle
+285860,,cache-references,250573530,81.74,,
+12784,,cache-misses,256286677,84.23,4.472,of all cache refs
+89925863,,branches,258541575,84.34,,
+47163,,branch-misses,255339510,83.30,0.05,of all branches

@@ -1,0 +1,55 @@
+Paper 1 (Coz) mini causal-profiler findings
+============================================================
+
+Source-level mini causal profiler. NOT production COZ.
+
+[critical_path] status=ok
+  slopes (program_speedup_percent per 1% virtual speedup):
+    region_b                       slope=+0.2146  [POS]
+    region_a                       slope=-0.0860  [NEG]
+  strongest causal target: region_b
+  conventional time share: region_a=43.2% region_b=56.8%
+  prediction-vs-actual target=region_a speedup%=25 predicted=-1.15% actual=-1.68%
+  prediction-vs-actual target=region_a speedup%=50 predicted=-3.76% actual=-0.34%
+  prediction-vs-actual target=region_a speedup%=75 predicted=nan% actual=-1.36%
+  prediction-vs-actual target=region_b speedup%=25 predicted=34.92% actual=33.57%
+  prediction-vs-actual target=region_b speedup%=50 predicted=33.90% actual=31.96%
+  prediction-vs-actual target=region_b speedup%=75 predicted=nan% actual=33.44%
+
+[pipeline] status=ok
+  slopes (program_speedup_percent per 1% virtual speedup):
+    stage_3                        slope=+0.9646  [POS]
+    stage_2                        slope=+0.4902  [POS]
+    stage_1                        slope=+0.2761  [POS]
+    stage_4                        slope=+0.2033  [POS]
+  strongest causal target: stage_3
+  actual_rebalance program speedup vs baseline: 99.97%
+
+[contention] status=ok
+  slopes (program_speedup_percent per 1% virtual speedup):
+    useful_work_region             slope=+2.1298  [POS]
+    noncritical_work_region        slope=+0.9826  [POS]
+    contended_lock_region          slope=+0.0604  [POS]
+  strongest causal target: useful_work_region
+  actual_fix threads=1 speedup=9.24%
+  actual_fix threads=2 speedup=5.10%
+
+[sqlite_like] status=ok
+  slopes (program_speedup_percent per 1% virtual speedup):
+    cache_fetch_like               slope=+0.1604  [POS]
+    mutex_leave_like               slope=+0.0960  [POS]
+    mem_size_like                  slope=+0.0340  [FLAT]
+  strongest causal target: cache_fetch_like
+  actual_direct threads=2 speedup=3.26%
+
+Limitations:
+  - Source-level mini profiler. No DWARF source mapping, no LD_PRELOAD,
+    no perf_event sampling, no breakpoint progress points.
+  - Targets are named regions, not exact source lines.
+  - Only one virtual-speedup target is active at a time.
+  - Inserted pauses use std::this_thread::sleep_for; on macOS the
+    minimum sleep granularity may inflate inserted_delay seconds.
+  - Region time accounting is cumulative across threads,
+    not wall-clock.
+
+If repetition counts are low (smoke test), interpret slopes only as sanity checks on the experimental pipeline. The full-run command on EdLab is documented in README and BUILD_JOURNAL.

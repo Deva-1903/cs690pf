@@ -1,0 +1,5 @@
+allocator,status,prefix,library,notes
+"glibc","system","","","default allocator; no LD_PRELOAD"
+"jemalloc","built","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/jemalloc","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/jemalloc/lib/libjemalloc.so","version 5.3.0"
+"mimalloc","built","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/mimalloc","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/mimalloc/lib/libmimalloc.so","version v2.1.7"
+"hoard","built","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/hoard","/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/hoard/lib/libhoard.so","built from https://github.com/emeryberger/Hoard.git"

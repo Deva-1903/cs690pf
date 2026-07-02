@@ -1,0 +1,68 @@
+Hoard reproduction (Paper 2) findings
+Generated: 2026-05-08T22:51:29.858356-04:00
+Inputs: /Users/devaanand/Documents/Projects/Coding Stuff/690PF/project-Deva-1903-690pf/data/hoard
+
+EdLab provenance:
+  false_sharing: status=FINAL_EDLAB n_rows=450 n_edlab_rows=450 has_is_edlab_col=True
+  scalability: status=FINAL_EDLAB n_rows=4050 n_edlab_rows=4050 has_is_edlab_col=True
+  pcb: status=FINAL_EDLAB n_rows=3240 n_edlab_rows=3240 has_is_edlab_col=True
+  sim: status=FINAL_EDLAB n_rows=2250 n_edlab_rows=2250 has_is_edlab_col=True
+OVERALL VERDICT: FINAL_EDLAB_DATA.
+
+False sharing
+  rows: 450
+  variant=false_shared: threads=[1, 2, 4, 8, 16] mean_seconds=['0.0940', '0.1598', '0.1900', '0.2100', '0.2122']
+  variant=local_reduce: threads=[1, 2, 4, 8, 16] mean_seconds=['0.0000', '0.0001', '0.0001', '0.0002', '0.0004']
+  variant=padded: threads=[1, 2, 4, 8, 16] mean_seconds=['0.0940', '0.1477', '0.1591', '0.1579', '0.1567']
+  padded vs false_shared at 1 threads: 1.000x runtime improvement
+  padded vs false_shared at 2 threads: 1.082x runtime improvement
+  padded vs false_shared at 4 threads: 1.194x runtime improvement
+  padded vs false_shared at 8 threads: 1.330x runtime improvement
+  padded vs false_shared at 16 threads: 1.355x runtime improvement
+
+Allocator scalability
+  rows: 4050
+  best @ 16T variant=burst_alloc_then_free size=256: mimalloc mean_ops_per_sec=560578327
+  best @ 16T variant=burst_alloc_then_free size=1024: mimalloc mean_ops_per_sec=552080218
+  best @ 16T variant=burst_alloc_then_free size=64: jemalloc mean_ops_per_sec=542258899
+  best @ 16T variant=malloc_free_same_thread size=64: jemalloc mean_ops_per_sec=458488760
+  best @ 16T variant=malloc_free_same_thread size=256: jemalloc mean_ops_per_sec=449440404
+  best @ 16T variant=malloc_free_same_thread size=1024: jemalloc mean_ops_per_sec=448790427
+  best @ 16T variant=mixed_sizes size=1024: jemalloc mean_ops_per_sec=302508379
+  best @ 16T variant=mixed_sizes size=64: jemalloc mean_ops_per_sec=297567443
+  best @ 16T variant=mixed_sizes size=256: jemalloc mean_ops_per_sec=291682242
+
+Producer-consumer blowup
+  rows: 3240
+  highest peak RSS observations:
+    allocator=jemalloc variant=ring_transfer threads=16 size=1024 mean_peak_rss_kb=82727
+    allocator=mimalloc variant=ring_transfer threads=16 size=1024 mean_peak_rss_kb=71177
+    allocator=system variant=ring_transfer threads=16 size=1024 mean_peak_rss_kb=63117
+    allocator=jemalloc variant=ring_transfer threads=8 size=1024 mean_peak_rss_kb=41941
+    allocator=mimalloc variant=ring_transfer threads=8 size=1024 mean_peak_rss_kb=37424
+
+Mini Hoard simulation
+  rows: 2250
+  pattern=producer_consumer:
+    strategy=hoard_like P=16 max_blowup=32768.000 final_blowup=32768.000
+    strategy=private_heaps_ownership P=16 max_blowup=1024.000 final_blowup=1024.000
+    strategy=private_heaps_threshold P=16 max_blowup=1024.000 final_blowup=1024.000
+    strategy=pure_private_heaps P=16 max_blowup=640960.000 final_blowup=640960.000
+    strategy=serial_single_heap P=16 max_blowup=512.000 final_blowup=512.000
+  pattern=ring_transfer:
+    strategy=hoard_like P=16 max_blowup=32768.000 final_blowup=32768.000
+    strategy=private_heaps_ownership P=16 max_blowup=1024.000 final_blowup=1024.000
+    strategy=private_heaps_threshold P=16 max_blowup=1024.000 final_blowup=1024.000
+    strategy=pure_private_heaps P=16 max_blowup=512.000 final_blowup=512.000
+    strategy=serial_single_heap P=16 max_blowup=512.000 final_blowup=512.000
+  pattern=same_thread:
+    strategy=hoard_like P=16 max_blowup=32768.000 final_blowup=32768.000
+    strategy=private_heaps_ownership P=16 max_blowup=1024.000 final_blowup=1024.000
+    strategy=private_heaps_threshold P=16 max_blowup=1024.000 final_blowup=1024.000
+    strategy=pure_private_heaps P=16 max_blowup=1024.000 final_blowup=1024.000
+    strategy=serial_single_heap P=16 max_blowup=512.000 final_blowup=512.000
+
+Limitations:
+  - peak_rss_kb is Linux-only; macOS smoke runs report -1.
+  - Hoard / tcmalloc / jemalloc / mimalloc availability depends on third_party/install.
+  - Mini simulation is didactic, not a production allocator.

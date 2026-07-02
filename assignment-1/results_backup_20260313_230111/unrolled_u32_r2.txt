@@ -1,0 +1,17 @@
+
+ Performance counter stats for './unrolled 768 3':
+
+            646.73 msec task-clock                #    0.999 CPUs utilized          
+        2727941845      L1-dcache-loads           #    4.218 G/sec                    (66.61%)
+         170764676      L1-dcache-load-misses     #    6.26% of all L1-dcache accesses  (66.60%)
+           1588585      LLC-loads                 #    2.456 M/sec                    (66.60%)
+              7470      LLC-load-misses           #    0.47% of all LL-cache accesses  (66.63%)
+        2742047017      dTLB-loads                #    4.240 G/sec                    (66.79%)
+             19397      dTLB-load-misses          #    0.00% of all dTLB cache accesses  (66.77%)
+
+       0.647450890 seconds time elapsed
+
+       0.639445000 seconds user
+       0.007993000 seconds sys
+
+

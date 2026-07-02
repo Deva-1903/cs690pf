@@ -1,0 +1,54 @@
+COZ paper SQLite fix - finalization notes
+=========================================
+
+By default, paper_coz/patches/ contains only this notes file. Until a
+finalized indirect->direct patch is committed here, the SQLite "after" build
+is byte-identical to the SQLite "before" build, the measured before/after
+speedup is ~0%, and verify_edlab_outputs.py reports PRELIMINARY_NEEDS_RERUN.
+This is the honest signal: we do not fabricate a speedup.
+
+To finalize on EdLab:
+
+  1. cd third_party/src/sqlite/after
+     (this tree is recreated on every build_sqlite_case_study.sh run; edit
+     it AFTER that script has populated it but BEFORE the "after" build)
+
+  2. Locate the three indirect-call sites Coz pointed at in the paper:
+       grep -n 'sqlite3GlobalConfig\.pcache2\.xFetch'  sqlite3.c
+       grep -n 'sqlite3GlobalConfig\.m\.xSize'         sqlite3.c
+       grep -n 'sqlite3GlobalConfig\.mutex\.xLeave'    sqlite3.c
+     The exact line numbers depend on the SQLite release.
+
+  3. At each site that lies on the hot INSERT path, replace the indirect
+     call with a direct call to the default concrete implementation:
+       sqlite3GlobalConfig.pcache2.xFetch(p, sz, c)  -> pcache1Fetch(p, sz, c)
+       sqlite3GlobalConfig.m.xSize(p)                -> sqlite3MemSize(p)
+       sqlite3GlobalConfig.mutex.xLeave(m)           -> pthreadMutexLeave(m)
+     Wrap each replacement in #ifdef COZ_DIRECT_CALLS / #else (original) /
+     #endif so the patch can be toggled at build time.
+
+  4. Generate a patch from the after tree against the before tree:
+       cd third_party/src/sqlite
+       diff -uN before/sqlite3.c after/sqlite3.c \
+           > <repo>/paper_coz/patches/sqlite_indirect_to_direct.patch
+     Inspect the patch by hand. The hunks must NOT land inside the
+     leading multi-line comment block of sqlite3.c.
+
+  5. Commit the patch and re-run on EdLab:
+       ./paper_coz/build_sqlite_case_study.sh
+       ./paper_coz/run_sqlite_before_after_edlab.sh
+       python3 paper_coz/analyze_coz_sqlite.py
+       python3 paper_coz/verify_edlab_outputs.py
+
+Why this script does not auto-generate the patch:
+
+  - SQLite call-expression syntax varies across releases. Auto-rewriting
+    them is fragile.
+  - We previously attempted an injection-based stub that landed inside
+    sqlite3.c's leading comment block on EdLab and broke the build.
+  - A patch we cannot mechanically verify must come from a deliberate
+    manual edit. A stub + clear notes is honest.
+
+Reference:
+  Curtsinger and Berger, "Coz: Finding Code that Counts with Causal
+  Profiling," SOSP 2015. The paper identifies the same three call sites.

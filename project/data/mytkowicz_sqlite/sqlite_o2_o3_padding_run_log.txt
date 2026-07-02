@@ -1,0 +1,3 @@
+Falling back to system sqlite3 headers/library. This is documented, but local amalgamation is preferred.
+Using existing local SQLite source: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/sqlite-autoconf-3530100
+Using existing local SQLite source: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/sqlite-autoconf-3530100

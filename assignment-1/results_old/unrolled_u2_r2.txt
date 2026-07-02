@@ -1,0 +1,19 @@
+free(): invalid next size (normal)
+./unrolled: Aborted
+
+ Performance counter stats for './unrolled 768 3':
+
+            842.12 msec task-clock                #    0.890 CPUs utilized          
+        2734769317      L1-dcache-loads           #    3.247 G/sec                    (66.69%)
+         114536338      L1-dcache-load-misses     #    4.19% of all L1-dcache accesses  (66.75%)
+            141835      LLC-loads                 #  168.425 K/sec                    (66.75%)
+              8952      LLC-load-misses           #    6.31% of all LL-cache accesses  (66.75%)
+        2726335975      dTLB-loads                #    3.237 G/sec                    (66.55%)
+             21294      dTLB-load-misses          #    0.00% of all dTLB cache accesses  (66.50%)
+
+       0.946425881 seconds time elapsed
+
+       0.838450000 seconds user
+       0.004940000 seconds sys
+
+

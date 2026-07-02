@@ -1,0 +1,32 @@
+SQLite fixed-flags layout outlier report
+Generated: 2026-05-08T20:17:05.014044-04:00
+Input CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_layout_runs.csv
+Robustness CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_layout_robustness.csv
+Outlier rule: Tukey 1.5*IQR fences (low = p25 - 1.5*IQR, high = p75 + 1.5*IQR).
+
+padding=     0 n= 90 mean=2.981074s median=2.521180s trimmed10=2.591146s iqr=0.124891s max=7.636192s outliers=12
+    fences: low=2.329846s high=2.829410s q25=2.517183s q75=2.642073s
+    most-extreme values: 7.636192, 7.625308, 7.538109, 7.454717, 7.303926
+padding=    64 n= 90 mean=2.549568s median=2.519102s trimmed10=2.536628s iqr=0.028733s max=2.721960s outliers=18
+    fences: low=2.472909s high=2.587842s q25=2.516009s q75=2.544742s
+    most-extreme values: 2.721960, 2.704507, 2.699973, 2.694405, 2.690820
+padding=   128 n= 90 mean=2.564749s median=2.538152s trimmed10=2.559631s iqr=0.074161s max=2.641772s outliers=0
+padding=   256 n= 90 mean=2.530354s median=2.521440s trimmed10=2.521474s iqr=0.006467s max=2.672691s outliers=9
+    fences: low=2.508241s high=2.534108s q25=2.517941s q75=2.524408s
+    most-extreme values: 2.672691, 2.650617, 2.643442, 2.631935, 2.613978
+padding=   512 n= 90 mean=2.534951s median=2.519292s trimmed10=2.522958s iqr=0.015338s max=2.679142s outliers=10
+    fences: low=2.492697s high=2.554047s q25=2.515703s q75=2.531041s
+    most-extreme values: 2.679142, 2.678930, 2.673198, 2.672326, 2.670480
+padding=  1024 n= 90 mean=2.524017s median=2.518406s trimmed10=2.518416s iqr=0.006420s max=2.645395s outliers=6
+    fences: low=2.505551s high=2.531232s q25=2.515182s q75=2.521602s
+    most-extreme values: 2.645395, 2.641804, 2.632968, 2.610615, 2.586054
+padding=  2048 n= 90 mean=2.515214s median=2.515209s trimmed10=2.515029s iqr=0.003262s max=2.523643s outliers=3
+    fences: low=2.508465s high=2.521514s q25=2.513359s q75=2.516621s
+    most-extreme values: 2.523643, 2.522695, 2.522310, 2.520374, 2.520118
+padding=  4096 n= 90 mean=2.531473s median=2.519844s trimmed10=2.529976s iqr=0.040286s max=2.567187s outliers=0
+padding=  8192 n= 90 mean=2.532152s median=2.518887s trimmed10=2.528887s iqr=0.041097s max=2.689368s outliers=1
+    fences: low=2.453294s high=2.617683s q25=2.514940s q75=2.556037s
+    most-extreme values: 2.689368, 2.575485, 2.573959, 2.566035, 2.564331
+padding= 16384 n= 90 mean=2.549331s median=2.518963s trimmed10=2.534608s iqr=0.045967s max=2.731321s outliers=11
+    fences: low=2.446861s high=2.630729s q25=2.515811s q75=2.561778s
+    most-extreme values: 2.731321, 2.710779, 2.710398, 2.704157, 2.699838

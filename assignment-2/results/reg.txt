@@ -1,0 +1,16 @@
+
+ Performance counter stats for './reg 512 5':
+
+         500226632      cycles                                                        (64.52%)
+         518481990      instructions              #    1.04  insn per cycle           (82.88%)
+         224560808      L1-dcache-loads                                               (83.94%)
+          61129619      L1-dcache-load-misses     #   27.22% of all L1-dcache accesses  (83.94%)
+          36171737      LLC-loads                                                     (83.94%)
+              6805      LLC-load-misses           #    0.02% of all LL-cache accesses  (83.66%)
+
+       0.188224991 seconds time elapsed
+
+       0.171283000 seconds user
+       0.003983000 seconds sys
+
+

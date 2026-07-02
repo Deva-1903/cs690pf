@@ -1,0 +1,16 @@
+
+ Performance counter stats for './start 512 5 64':
+
+        2027020705      cycles                                                        (66.58%)
+        5571309659      instructions              #    2.75  insn per cycle           (83.29%)
+        1363880006      L1-dcache-loads                                               (83.29%)
+         109839798      L1-dcache-load-misses     #    8.05% of all L1-dcache accesses  (83.29%)
+          12185803      LLC-loads                                                     (83.47%)
+              4086      LLC-load-misses           #    0.03% of all LL-cache accesses  (83.37%)
+
+       0.646930426 seconds time elapsed
+
+       0.642948000 seconds user
+       0.004018000 seconds sys
+
+

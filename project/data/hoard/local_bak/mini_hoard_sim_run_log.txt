@@ -1,0 +1,2 @@
+paper_hoard mini_hoard_sim run
+reps=2 procs=1 2 4 steps=1000 strategies=serial_single_heap pure_private_heaps private_heaps_ownership private_heaps_threshold hoard_like patterns=same_thread producer_consumer ring_transfer

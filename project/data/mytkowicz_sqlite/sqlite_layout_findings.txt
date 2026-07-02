@@ -1,0 +1,48 @@
+SQLite fixed-flags Mytkowicz layout-padding analysis
+Generated: 2026-05-08T20:17:05.023531-04:00
+Input CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_layout_runs.csv
+Summary CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_layout_summary.csv
+Robustness CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_layout_robustness.csv
+Outlier report: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_layout_outlier_report.txt
+Plot: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/plots/mytkowicz/sqlite_layout_padding_runtime.png
+Boxplot: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/plots/mytkowicz/sqlite_layout_padding_boxplot.png
+
+Mean-based:
+  Best padding (mean): 2048 bytes, mean 2.515214254s, n=90
+  Worst padding (mean): 0 bytes, mean 2.981074473s, n=90
+  Worst-vs-best mean runtime difference: 18.52%
+
+Median-based:
+  Best padding (median): 2048 bytes, median 2.515209116s
+  Worst padding (median): 128 bytes, median 2.538152302s
+  Worst-vs-best median runtime difference: 0.91%
+
+10% trimmed-mean:
+  Best padding (trimmed): 2048 bytes, trimmed10 2.515028570s
+  Worst padding (trimmed): 0 bytes, trimmed10 2.591146347s
+  Worst-vs-best trimmed10 runtime difference: 3.03%
+
+Mean vs median agreement:
+  Same best-padding under mean and median? yes
+  Same worst-padding under mean and median? no
+  Total outliers across all paddings (1.5*IQR rule): 70
+  Worst-mean padding outliers: 12
+  Worst-mean padding mean - median: 0.459894s (mean/median = 1.1824)
+
+WARNING: the mean-based worst/best gap appears outlier-driven.
+The worst-mean padding has a heavy upper tail (mean materially above median),
+the median-based effect is much smaller than the mean-based effect, and there are
+tail samples beyond the 1.5*IQR fence. Treat the headline mean delta with caution.
+Lead the report with median-based and trimmed-mean numbers and disclose the bimodality.
+
+ASLR modes observed: setarch_R
+CPU pin modes observed: taskset:0
+Optimization levels observed: O2
+CFLAGS observed: -O2 -g -std=c11 -Wall -Wextra -Wno-unused-parameter
+SQLite versions observed: 3.53.1
+SQLite build modes observed: local-amalgamation
+Hostnames observed: elnux1.cs.umass.edu
+
+Interpretation note: this is the main fixed-flags SQLite layout experiment for Paper 3.
+Frame the result as evidence of layout-driven runtime instability, not a clean deterministic
+best/worst layout effect. The Mytkowicz-style headline lives in the O2/O3 speedup variation.

@@ -1,0 +1,8 @@
+SQLite O2/O3 layout comparison
+Input CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_o2_o3_padding_runs.csv
+Summary CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz_sqlite/sqlite_o2_o3_padding_summary.csv
+Plot: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/plots/mytkowicz/sqlite_o2_o3_speedup_by_padding.png
+
+O3 is faster than O2 for every measured padding; layout changes magnitude, not conclusion.
+Minimum runtime_O2/runtime_O3: 1.0036 at padding 64.
+Maximum runtime_O2/runtime_O3: 1.0552 at padding 8192.

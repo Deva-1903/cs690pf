@@ -1,0 +1,1289 @@
+=== build_coz_from_source.sh ===
+started_at=2026-05-08T22:21:07-0400
+host=elnux2.cs.umass.edu
+repo=https://github.com/plasma-umass/coz.git
+ref=master
+install_prefix=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz
+
+== cloning https://github.com/plasma-umass/coz.git ==
+Cloning into '/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz'...
+Updating files:  31% (52/167)Updating files:  32% (54/167)Updating files:  33% (56/167)Updating files:  34% (57/167)Updating files:  35% (59/167)Updating files:  36% (61/167)Updating files:  37% (62/167)Updating files:  38% (64/167)Updating files:  39% (66/167)Updating files:  40% (67/167)Updating files:  41% (69/167)Updating files:  42% (71/167)Updating files:  43% (72/167)Updating files:  44% (74/167)Updating files:  45% (76/167)Updating files:  46% (77/167)Updating files:  47% (79/167)Updating files:  48% (81/167)Updating files:  49% (82/167)Updating files:  50% (84/167)Updating files:  51% (86/167)Updating files:  52% (87/167)Updating files:  53% (89/167)Updating files:  54% (91/167)Updating files:  55% (92/167)Updating files:  56% (94/167)Updating files:  57% (96/167)Updating files:  58% (97/167)Updating files:  59% (99/167)Updating files:  60% (101/167)Updating files:  61% (102/167)Updating files:  62% (104/167)Updating files:  63% (106/167)Updating files:  64% (107/167)Updating files:  65% (109/167)Updating files:  66% (111/167)Updating files:  67% (112/167)Updating files:  68% (114/167)Updating files:  69% (116/167)Updating files:  70% (117/167)Updating files:  71% (119/167)Updating files:  72% (121/167)Updating files:  73% (122/167)Updating files:  74% (124/167)Updating files:  75% (126/167)Updating files:  76% (127/167)Updating files:  77% (129/167)Updating files:  78% (131/167)Updating files:  79% (132/167)Updating files:  80% (134/167)Updating files:  81% (136/167)Updating files:  82% (137/167)Updating files:  83% (139/167)Updating files:  84% (141/167)Updating files:  85% (142/167)Updating files:  86% (144/167)Updating files:  87% (146/167)Updating files:  88% (147/167)Updating files:  89% (149/167)Updating files:  90% (151/167)Updating files:  91% (152/167)Updating files:  92% (154/167)Updating files:  93% (156/167)Updating files:  94% (157/167)Updating files:  95% (159/167)Updating files:  96% (161/167)Updating files:  97% (162/167)Updating files:  98% (164/167)Updating files:  99% (166/167)Updating files: 100% (167/167)Updating files: 100% (167/167), done.
+Fetching origin
+Already on 'master'
+Your branch is up to date with 'origin/master'.
+commit=10630c542bc6d8a24595fd8283bea33bef892016
+== cmake ==
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found Git: /bin/git (found version "2.34.1")
+-- Tagged: 1
+-- Tag: 0.17.0
+-- Current branch: HEAD
+-- LIEF 0.17.0
+-- Caching: ON
+CMake Warning at build/_deps/lief-src/CMakeLists.txt:81 (message):
+  Can't find cache solution
+
+
+-- Disable JSON support
+-- Enable Frozen (C++14 support)
+-- CMAKE_CXX_FLAGS_RELEASE:           -O3 -DNDEBUG
+-- CMAKE_CXX_FLAGS_RELWITHDEBINFO:    -O2 -g -DNDEBUG
+-- CMAKE_CXX_FLAGS_DEBUG:             -g
+-- CMAKE_CXX_FLAGS:                   
+-- CMAKE_CXX_LINK_EXECUTABLE:         <CMAKE_CXX_COMPILER> <FLAGS> <LINK_FLAGS> <OBJECTS> -o <TARGET> <LINK_LIBRARIES>
+-- CMAKE_CXX_LINK_FLAGS:              
+-- CMAKE_EXE_LINKER_FLAGS:            
+-- CMAKE_EXE_LINKER_FLAGS_RELEASE:    
+-- CMAKE_SHARED_LINKER_FLAGS:         
+-- CMAKE_SHARED_LINKER_FLAGS_RELEASE: 
+-- CMAKE_CXX_LINK_LIBRARY_FILE_FLAG:  
+-- CMAKE_LINK_LIBRARY_FILE_FLAG:      
+-- CMAKE_LINK_INTERFACE_LIBRARIES:    
+-- CMAKE_CXX_IMPLICIT_LINK_LIBRARIES: stdc++;m;gcc_s;gcc;c;gcc_s;gcc
+-- CMAKE_SYSTEM_PROCESSOR:            x86_64
+-- CMAKE_MSVC_RUNTIME_LIBRARY:        
+-- Configuration Types: 
+-- Build Types:         Release
+-- Fetched LIEF 0.17.0
+CMake Warning (dev) at /usr/share/cmake-4.3/Modules/FetchContent.cmake:1966 (message):
+  Calling FetchContent_Populate(libelfin) is deprecated, call
+  FetchContent_MakeAvailable(libelfin) instead.  Policy CMP0169 can be set to
+  OLD to allow FetchContent_Populate(libelfin) to be called directly for now,
+  but the ability to call it with declared details will be removed completely
+  in a future version.
+Call Stack (most recent call first):
+  CMakeLists.txt:83 (FetchContent_Populate)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Fetched libelfin to /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/libelfin-src
+-- Configuring done (44.3s)
+-- Generating done (4.1s)
+-- Build files have been written to: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build
+== make -j ==
+[  0%] Creating directories for 'lief_frozen'
+[  2%] Creating directories for 'lief_spdlog_project'
+[  2%] Creating directories for 'lief_mbed_tls'
+[  2%] Creating directories for 'lief_utfcpp'
+[  2%] Creating directories for 'lief_expected'
+[  2%] Creating directories for 'lief_span'
+[  2%] Building CXX object tests/CMakeFiles/path_filter_test.dir/path_filter/path_filter_test.cpp.o
+[  2%] Building CXX object tests/CMakeFiles/dwarf_scope_test.dir/dwarf/dwarf_scope_test.cpp.o
+[  4%] Performing download step (verify and extract) for 'lief_spdlog_project'
+[  4%] Performing download step (verify and extract) for 'lief_frozen'
+[  4%] Performing download step (verify and extract) for 'lief_utfcpp'
+[  4%] Performing download step (verify and extract) for 'lief_expected'
+[  4%] Performing download step (verify and extract) for 'lief_mbed_tls'
+[  4%] Performing download step (verify and extract) for 'lief_span'
+[  4%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/elf/elf.cc.o
+-- verifying file...
+     file='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party//spdlog-1.15.3.zip'
+-- verifying file...
+     file='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party//frozen-f6dbec6.zip'
+-- verifying file...
+     file='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party//utfcpp-4.0.6.zip'
+[  5%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/abbrev.cc.o
+-- verifying file... done
+-- verifying file... done
+-- verifying file... done
+[  6%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/elf/mmap_loader.cc.o
+-- verifying file...
+     file='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party//mbedtls-3.6.4.zip'
+[  6%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/cursor.cc.o
+[  6%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/elf/to_string.cc.o
+[  6%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/die.cc.o
+-- verifying file...
+     file='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party//tcb-span-b70b0ff.zip'
+-- verifying file...
+     file='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party//expected-1.2.0.zip'
+[  7%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/die_str_map.cc.o
+[  7%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/attrs.cc.o
+-- verifying file... done
+-- verifying file... done
+[  7%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/elf.cc.o
+[  7%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/expr.cc.o
+-- extracting...
+     src='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party/frozen-f6dbec6.zip'
+     dst='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-build/lief_frozen-prefix/src/lief_frozen'
+[  8%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/dwarf.cc.o
+[  8%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/rangelist.cc.o
+-- extracting...
+     src='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party/spdlog-1.15.3.zip'
+     dst='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-build/lief_spdlog_project-prefix/src/lief_spdlog_project'
+[  8%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/to_string.cc.o
+-- extracting...
+     src='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party/utfcpp-4.0.6.zip'
+     dst='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-build/lief_utfcpp-prefix/src/lief_utfcpp'
+[  9%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/line.cc.o
+[  9%] Building CXX object CMakeFiles/libelfin_internal.dir/_deps/libelfin-src/dwarf/value.cc.o
+-- extracting...
+     src='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party/tcb-span-b70b0ff.zip'
+     dst='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-build/lief_span-prefix/src/lief_span'
+-- extracting...
+     src='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party/expected-1.2.0.zip'
+     dst='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-build/lief_expected-prefix/src/lief_expected'
+-- extracting... [tar xf]
+-- extracting... [tar xf]
+-- extracting... [tar xf]
+-- extracting... [tar xf]
+-- extracting... [tar xf]
+-- verifying file... done
+-- extracting...
+     src='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/third-party/mbedtls-3.6.4.zip'
+     dst='/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-build/mbed_src'
+-- extracting... [analysis]
+-- extracting... [rename]
+-- extracting... [tar xf]
+-- extracting... [clean up]
+-- extracting... done
+[  9%] No update step for 'lief_span'
+[  9%] No patch step for 'lief_span'
+[ 10%] No configure step for 'lief_span'
+[ 10%] No build step for 'lief_span'
+-- extracting... [analysis]
+-- extracting... [analysis]
+-- extracting... [rename]
+-- extracting... [rename]
+-- extracting... [clean up]
+-- extracting... [clean up]
+-- extracting... done
+-- extracting... done
+[ 10%] No install step for 'lief_span'
+[ 10%] No update step for 'lief_utfcpp'
+[ 10%] No update step for 'lief_expected'
+[ 10%] Completed 'lief_span'
+[ 11%] No patch step for 'lief_utfcpp'
+[ 11%] No patch step for 'lief_expected'
+[ 11%] No configure step for 'lief_utfcpp'
+[ 11%] Built target lief_span
+[ 12%] No build step for 'lief_utfcpp'
+[ 12%] No configure step for 'lief_expected'
+[ 12%] No build step for 'lief_expected'
+[ 12%] No install step for 'lief_utfcpp'
+[ 12%] Completed 'lief_utfcpp'
+[ 12%] No install step for 'lief_expected'
+[ 12%] Completed 'lief_expected'
+[ 12%] Linking CXX executable dwarf_scope_test
+[ 12%] Built target lief_utfcpp
+-- extracting... [analysis]
+-- extracting... [rename]
+-- extracting... [clean up]
+[ 12%] Built target lief_expected
+-- extracting... done
+[ 13%] No update step for 'lief_frozen'
+[ 13%] No patch step for 'lief_frozen'
+[ 13%] Built target dwarf_scope_test
+[ 13%] No configure step for 'lief_frozen'
+[ 14%] No build step for 'lief_frozen'
+[ 15%] No install step for 'lief_frozen'
+[ 15%] Completed 'lief_frozen'
+[ 15%] Built target lief_frozen
+[ 16%] Linking CXX executable path_filter_test
+-- extracting... [analysis]
+-- extracting... [rename]
+-- extracting... [clean up]
+-- extracting... done
+[ 16%] Built target path_filter_test
+[ 17%] No update step for 'lief_spdlog_project'
+[ 17%] Linking CXX static library liblibelfin_internal.a
+[ 17%] No patch step for 'lief_spdlog_project'
+[ 17%] No configure step for 'lief_spdlog_project'
+[ 17%] No build step for 'lief_spdlog_project'
+[ 18%] No install step for 'lief_spdlog_project'
+[ 19%] Completed 'lief_spdlog_project'
+[ 19%] Built target lief_spdlog_project
+[ 19%] Built target libelfin_internal
+-- extracting... [analysis]
+-- extracting... [rename]
+-- extracting... [clean up]
+-- extracting... done
+[ 19%] No update step for 'lief_mbed_tls'
+[ 20%] No patch step for 'lief_mbed_tls'
+[ 20%] No configure step for 'lief_mbed_tls'
+[ 20%] No build step for 'lief_mbed_tls'
+[ 20%] No install step for 'lief_mbed_tls'
+[ 20%] Completed 'lief_mbed_tls'
+[ 20%] Built target lief_mbed_tls
+[ 20%] Generating internal/utfcpp/utf8.h
+[ 20%] Generating include/LIEF/third-party/internal/expected.hpp
+[ 20%] Generating include/LIEF/third-party/internal/span.hpp
+[ 21%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/endianness_support.cpp.o
+[ 21%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Object.cpp.o
+[ 21%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Visitor.cpp.o
+[ 22%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/hash_stream.cpp.o
+[ 22%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/internal_utils.cpp.o
+[ 22%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/errors.cpp.o
+[ 22%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/iostream.cpp.o
+[ 23%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/json_api.cpp.o
+[ 23%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/paging.cpp.o
+[ 23%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/logging.cpp.o
+[ 24%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/range.cpp.o
+[ 24%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/utils.cpp.o
+[ 24%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/visitors/hash.cpp.o
+[ 25%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/BinaryStream/ASN1Reader.cpp.o
+[ 25%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/BinaryStream/BinaryStream.cpp.o
+[ 25%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/BinaryStream/FileStream.cpp.o
+[ 25%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/BinaryStream/MemoryStream.cpp.o
+[ 26%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/BinaryStream/SpanStream.cpp.o
+[ 26%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/BinaryStream/VectorStream.cpp.o
+[ 26%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/Binary.cpp.o
+[ 27%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/Symbol.cpp.o
+[ 27%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/Header.cpp.o
+[ 27%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/Section.cpp.o
+[ 27%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/Parser.cpp.o
+[ 28%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/Function.cpp.o
+[ 28%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/hash.cpp.o
+[ 28%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/Relocation.cpp.o
+[ 29%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/debug_info.cpp.o
+[ 29%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/Abstract/json_api.cpp.o
+[ 29%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/platforms/android/version.cpp.o
+[ 30%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Builder.cpp.o
+[ 30%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/endianness_support.cpp.o
+[ 30%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Binary.cpp.o
+[ 30%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/DataHandler/Handler.cpp.o
+[ 31%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/DataHandler/Node.cpp.o
+[ 31%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/DynamicEntry.cpp.o
+[ 31%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/DynamicEntryArray.cpp.o
+[ 32%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/DynamicEntryLibrary.cpp.o
+[ 32%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/DynamicEntryFlags.cpp.o
+[ 32%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/DynamicEntryRpath.cpp.o
+[ 32%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/DynamicEntryRunPath.cpp.o
+[ 33%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/EnumToString.cpp.o
+[ 33%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/DynamicSharedObject.cpp.o
+[ 33%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/GnuHash.cpp.o
+[ 34%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Header.cpp.o
+[ 34%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Layout.cpp.o
+[ 34%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Note.cpp.o
+[ 35%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Parser.cpp.o
+[ 35%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/ProcessorFlags.cpp.o
+[ 35%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Relocation.cpp.o
+[ 35%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/RelocationSizes.cpp.o
+[ 36%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Section.cpp.o
+[ 36%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/RelocationStrings.cpp.o
+[ 36%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Segment.cpp.o
+[ 37%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/SymbolVersion.cpp.o
+[ 37%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/Symbol.cpp.o
+[ 37%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/SymbolVersionAux.cpp.o
+[ 37%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/SymbolVersionAuxRequirement.cpp.o
+[ 38%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/SymbolVersionRequirement.cpp.o
+[ 38%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/SymbolVersionDefinition.cpp.o
+[ 38%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/SysvHash.cpp.o
+[ 39%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/hash.cpp.o
+[ 39%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/utils.cpp.o
+[ 39%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/json_api.cpp.o
+[ 40%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/NoteAbi.cpp.o
+[ 40%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/AndroidIdent.cpp.o
+[ 40%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/NoteGnuProperty.cpp.o
+[ 40%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/QNXStack.cpp.o
+[ 41%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/core/CoreAuxv.cpp.o
+[ 41%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/core/CoreFile.cpp.o
+[ 41%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/core/CorePrPsInfo.cpp.o
+[ 42%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/core/CorePrStatus.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/ELF/Note.cpp:28[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/ELF/NoteDetails/core/CorePrPsInfo.hpp:87:39:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+   87 |   [[maybe_unused]] ARCH arch_ = ARCH::[01;35m[KNONE[m[K;
+      |                                       [01;35m[K^~~~[m[K
+[ 42%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/core/CoreSigInfo.cpp.o
+[ 42%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/properties/AArch64Feature.cpp.o
+[ 42%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/properties/AArch64PAuth.cpp.o
+[ 43%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/properties/StackSize.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/paging.cpp:19[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 43%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/properties/X86Feature.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/Abstract/Header.cpp:20[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 43%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ELF/NoteDetails/properties/X86ISA.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/ELF/NoteDetails/core/CorePrPsInfo.cpp:20[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/ELF/NoteDetails/core/CorePrPsInfo.hpp:87:39:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+   87 |   [[maybe_unused]] ARCH arch_ = ARCH::[01;35m[KNONE[m[K;
+      |                                       [01;35m[K^~~~[m[K
+[ 44%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/AtomInfo.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/ELF/hash.cpp:35[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/ELF/NoteDetails/core/CorePrPsInfo.hpp:87:39:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+   87 |   [[maybe_unused]] ARCH arch_ = ARCH::[01;35m[KNONE[m[K;
+      |                                       [01;35m[K^~~~[m[K
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/Abstract/Parser.cpp:47[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 44%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/Binary.cpp.o
+[ 44%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/BinaryParser.cpp.o
+[ 45%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/BindingInfo.cpp.o
+[ 45%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/BindingInfoIterator.cpp.o
+[ 45%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/BuildToolVersion.cpp.o
+[ 45%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/BuildVersion.cpp.o
+[ 46%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/Builder.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/BindingInfoIterator.cpp:16[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/Binary.tcc:17[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/Binary.cpp:21[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/BinaryParser.tcc:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/BinaryParser.cpp:19[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 46%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/ChainedBindingInfo.cpp.o
+[ 46%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/ChainedBindingInfoList.cpp.o
+[ 47%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/ChainedFixup.cpp.o
+[ 47%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/ChainedPointerAnalysis.cpp.o
+[ 47%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/CodeSignature.cpp.o
+[ 47%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/CodeSignatureDir.cpp.o
+[ 48%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DataCodeEntry.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/Builder.tcc:20[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/Builder.cpp:32[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 48%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DataInCode.cpp.o
+[ 48%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DyldBindingInfo.cpp.o
+[ 49%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DyldChainedFixups.cpp.o
+[ 49%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DyldChainedFixupsCreator.cpp.o
+[ 49%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DyldChainedFormat.cpp.o
+[ 50%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DyldEnvironment.cpp.o
+[ 50%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DyldExportsTrie.cpp.o
+[ 50%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DyldInfo.cpp.o
+[ 50%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DylibCommand.cpp.o
+[ 51%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DylinkerCommand.cpp.o
+[ 51%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/DynamicSymbolCommand.cpp.o
+[ 51%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/EncryptionInfo.cpp.o
+[ 52%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/EnumToString.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/DyldChainedFixupsCreator.cpp:18[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 52%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/ExportInfo.cpp.o
+[ 52%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/FatBinary.cpp.o
+[ 52%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/FilesetCommand.cpp.o
+[ 53%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/FunctionStarts.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/DyldInfo.cpp:27[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 53%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/FunctionVariants.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/FatBinary.cpp:20[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 53%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/FunctionVariantFixups.cpp.o
+In constructor ‘[01m[KLIEF::MachO::DylibCommand::DylibCommand(const LIEF::MachO::details::dylib_command&)[m[K’,
+    inlined from ‘[01m[Kstatic LIEF::MachO::DylibCommand LIEF::MachO::DylibCommand::create(LIEF::MachO::LoadCommand::TYPE, const string&, uint32_t, uint32_t, uint32_t)[m[K’ at [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/DylibCommand.cpp:63:29[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/DylibCommand.cpp:29:20:[m[K [01;35m[Kwarning: [m[K‘[01m[Kraw_cmd.LIEF::MachO::details::dylib_command::name[m[K’ is used uninitialized [[01;35m[K-Wuninitialized[m[K]
+   29 |   name_offset_{[01;35m[Kcmd.name[m[K},
+      |                [01;35m[K~~~~^~~~[m[K
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/DylibCommand.cpp:[m[K In static member function ‘[01m[Kstatic LIEF::MachO::DylibCommand LIEF::MachO::DylibCommand::create(LIEF::MachO::LoadCommand::TYPE, const string&, uint32_t, uint32_t, uint32_t)[m[K’:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/DylibCommand.cpp:56:26:[m[K [01;36m[Knote: [m[K‘[01m[Kraw_cmd[m[K’ declared here
+   56 |   details::dylib_command [01;36m[Kraw_cmd[m[K;
+      |                          [01;36m[K^~~~~~~[m[K
+[ 54%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/Header.cpp.o
+[ 54%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/IndirectBindingInfo.cpp.o
+[ 54%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/LinkEdit.cpp.o
+[ 55%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/LinkerOptHint.cpp.o
+[ 55%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/LoadCommand.cpp.o
+[ 55%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/MainCommand.cpp.o
+[ 55%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/NoteCommand.cpp.o
+[ 56%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/Parser.cpp.o
+[ 56%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/ParserConfig.cpp.o
+[ 56%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/RPathCommand.cpp.o
+[ 57%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/Relocation.cpp.o
+[ 57%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/RelocationDyld.cpp.o
+[ 57%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/RelocationFixup.cpp.o
+[ 57%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/RelocationObject.cpp.o
+[ 58%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/Routine.cpp.o
+[ 58%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/Section.cpp.o
+[ 58%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/SegmentCommand.cpp.o
+[ 59%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/SegmentSplitInfo.cpp.o
+[ 59%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/SourceVersion.cpp.o
+[ 59%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/Stub.cpp.o
+[ 60%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/SubClient.cpp.o
+[ 60%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/SubFramework.cpp.o
+[ 60%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/Symbol.cpp.o
+[ 60%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/SymbolCommand.cpp.o
+[ 61%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/ThreadCommand.cpp.o
+[ 61%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/TrieNode.cpp.o
+[ 61%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/TwoLevelHints.cpp.o
+[ 62%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/UnknownCommand.cpp.o
+[ 62%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/UUIDCommand.cpp.o
+[ 62%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/VersionMin.cpp.o
+[ 62%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/endianness_support.cpp.o
+[ 63%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/exports_trie.cpp.o
+[ 63%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/hash.cpp.o
+[ 63%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/json_api.cpp.o
+[ 64%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/layout_check.cpp.o
+[ 64%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/MachO/utils.cpp.o
+[ 64%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/DWARF/dwarf.cpp.o
+[ 65%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/PDB/pdb.cpp.o
+[ 65%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/ObjC/objc.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/Parser.cpp:25[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 65%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/dyld-shared-cache/dyldsc.cpp.o
+[ 65%] Building CXX object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/src/asm/asm.cpp.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/Stub.cpp:16[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 66%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/aesce.c.o
+[ 66%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/aes.c.o
+[ 66%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/aesni.c.o
+[ 66%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/asn1parse.c.o
+[ 67%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/aria.c.o
+[ 67%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/asn1write.c.o
+[ 67%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/base64.c.o
+[ 68%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/bignum.c.o
+[ 68%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/bignum_core.c.o
+[ 68%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/bignum_mod.c.o
+[ 69%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/bignum_mod_raw.c.o
+[ 69%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/block_cipher.c.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO.hpp:24[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/hash.cpp:18[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 69%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/camellia.c.o
+[ 70%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ccm.c.o
+[ 70%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/chacha20.c.o
+[ 70%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/chachapoly.c.o
+[ 70%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/cipher.c.o
+[ 71%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/cipher_wrap.c.o
+[ 71%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/cmac.c.o
+[ 71%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/constant_time.c.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/layout_check.cpp:23[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 71%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/debug.c.o
+[ 72%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ctr_drbg.c.o
+[ 72%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/des.c.o
+[ 72%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/dhm.c.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/ObjC/objc.cpp:17[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 73%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ecdsa.c.o
+[ 73%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ecdh.c.o
+[ 73%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ecjpake.c.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO.hpp:24[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/json_api.cpp:18[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 74%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ecp.c.o
+In file included from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28[m[K,
+                 from [01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/dyld-shared-cache/dyldsc.cpp:22[m[K:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52:[m[K [01;35m[Kwarning: [m[K‘[01m[Kmaybe_unused[m[K’ attribute ignored [[01;35m[K-Wattributes[m[K]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = [01;35m[K0[m[K;
+      |                                                    [01;35m[K^[m[K
+[ 74%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ecp_curves.c.o
+[ 74%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ecp_curves_new.c.o
+[ 75%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/entropy.c.o
+[ 75%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/entropy_poll.c.o
+[ 75%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/error.c.o
+[ 75%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/gcm.c.o
+[ 76%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/hkdf.c.o
+[ 76%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/hmac_drbg.c.o
+[ 76%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/lmots.c.o
+[ 77%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/lms.c.o
+[ 77%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/md.c.o
+[ 77%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/md5.c.o
+[ 77%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/memory_buffer_alloc.c.o
+[ 78%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/mps_reader.c.o
+[ 78%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/mps_trace.c.o
+[ 78%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/net_sockets.c.o
+[ 79%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/nist_kw.c.o
+[ 79%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/oid.c.o
+[ 79%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/padlock.c.o
+[ 80%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/pem.c.o
+[ 80%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/pk.c.o
+[ 80%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/pk_ecc.c.o
+[ 80%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/pk_wrap.c.o
+[ 81%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/pkcs5.c.o
+[ 81%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/pkcs12.c.o
+[ 81%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/pkcs7.c.o
+[ 82%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/pkparse.c.o
+[ 82%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/pkwrite.c.o
+[ 82%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/platform.c.o
+[ 82%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/platform_util.c.o
+[ 83%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/poly1305.c.o
+[ 83%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto.c.o
+[ 83%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_aead.c.o
+[ 84%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_cipher.c.o
+[ 84%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_client.c.o
+[ 84%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_driver_wrappers_no_static.c.o
+[ 85%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_ecp.c.o
+[ 85%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_ffdh.c.o
+[ 85%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_hash.c.o
+[ 85%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_mac.c.o
+[ 86%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_rsa.c.o
+[ 86%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_pake.c.o
+[ 86%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_se.c.o
+[ 87%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_slot_management.c.o
+[ 87%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_crypto_storage.c.o
+[ 87%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_its_file.c.o
+[ 87%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/psa_util.c.o
+[ 88%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ripemd160.c.o
+[ 88%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/rsa.c.o
+[ 88%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/rsa_alt_helpers.c.o
+[ 89%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/sha1.c.o
+[ 89%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/sha256.c.o
+[ 89%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/sha3.c.o
+[ 90%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_cache.c.o
+[ 90%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/sha512.c.o
+[ 90%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_ciphersuites.c.o
+[ 90%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_client.c.o
+[ 91%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_debug_helpers_generated.c.o
+[ 91%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_msg.c.o
+[ 91%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_cookie.c.o
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/json_api.cpp:[m[K In function ‘[01m[Kstd::string LIEF::MachO::to_json(const LIEF::Object&)[m[K’:
+[01m[K/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/src/MachO/json_api.cpp:27:35:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kv[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+   27 | std::string to_json([01;35m[Kconst Object& v[m[K) {
+      |                     [01;35m[K~~~~~~~~~~~~~~^[m[K
+[ 92%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_tls.c.o
+[ 92%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_ticket.c.o
+[ 92%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_tls12_client.c.o
+[ 92%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_tls12_server.c.o
+[ 92%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_tls13_generic.c.o
+[ 93%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_tls13_client.c.o
+[ 93%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_tls13_keys.c.o
+[ 94%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/ssl_tls13_server.c.o
+[ 94%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/threading.c.o
+[ 94%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/timing.c.o
+[ 95%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/version.c.o
+[ 95%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/version_features.c.o
+[ 95%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/x509.c.o
+[ 95%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/x509_create.c.o
+[ 96%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/x509_crl.c.o
+[ 96%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/x509_crt.c.o
+[ 96%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/x509_csr.c.o
+[ 97%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/x509write_crt.c.o
+[ 97%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/x509write.c.o
+[ 97%] Building C object _deps/lief-build/CMakeFiles/LIB_LIEF.dir/mbed_src/library/x509write_csr.c.o
+[ 97%] Linking CXX static library libLIEF.a
+[ 97%] Built target LIB_LIEF
+[ 98%] Building CXX object libcoz/CMakeFiles/coz.dir/lief_loader.cpp.o
+[ 98%] Building CXX object libcoz/CMakeFiles/coz.dir/inspect.cpp.o
+[ 98%] Building CXX object libcoz/CMakeFiles/coz.dir/libcoz.cpp.o
+[ 99%] Building CXX object libcoz/CMakeFiles/coz.dir/real.cpp.o
+[ 99%] Building CXX object libcoz/CMakeFiles/coz.dir/profiler.cpp.o
+[ 99%] Building CXX object libcoz/CMakeFiles/coz.dir/perf.cpp.o
+In file included from /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/ELF/NoteDetails/Core.hpp:19,
+                 from /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/ELF/NoteDetails.hpp:22,
+                 from /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/ELF.hpp:42,
+                 from /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/LIEF.hpp:26,
+                 from /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/libcoz/lief_loader.cpp:10:
+/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/ELF/NoteDetails/core/CorePrPsInfo.hpp:87:39: warning: ‘maybe_unused’ attribute ignored [-Wattributes]
+   87 |   [[maybe_unused]] ARCH arch_ = ARCH::NONE;
+      |                                       ^~~~
+In file included from /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Binary.hpp:28,
+                 from /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO.hpp:24,
+                 from /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/LIEF.hpp:29,
+                 from /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/libcoz/lief_loader.cpp:10:
+/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/src/coz/build/_deps/lief-src/include/LIEF/MachO/Stub.hpp:162:52: warning: ‘maybe_unused’ attribute ignored [-Wattributes]
+  162 |   [[maybe_unused]] mutable uint64_t target_addr_ = 0;
+      |                                                    ^
+[100%] Linking CXX shared module libcoz.so
+[100%] Built target coz
+== make install ==
+[  5%] Built target libelfin_internal
+[  7%] Built target lief_mbed_tls
+[ 10%] Built target lief_spdlog_project
+[ 13%] Built target lief_frozen
+[ 15%] Built target lief_expected
+[ 17%] Built target lief_utfcpp
+[ 19%] Built target lief_span
+[ 96%] Built target LIB_LIEF
+[ 99%] Built target coz
+[100%] Built target path_filter_test
+[100%] Built target dwarf_scope_test
+Install the project...
+-- Install configuration: "Release"
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/bin/coz
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/doc/coz/LICENSE.md
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/pyproject.toml
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/d3
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/d3/d3-tip.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/d3/d3.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/d3/d3-tip.min.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/d3/d3.min.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/jquery.min.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/bootstrap
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/bootstrap/bootstrap.min.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/bootstrap/bootstrap.min.css
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/bootstrap/bootstrap.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/bootstrap/bootstrap.css
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/jquery-3.1.1.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/science
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/science/science.v1.min.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/science/LICENSE.txt
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/science/science.v1.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/fonts
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/fonts/fontawesome-webfont.ttf
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/fonts/fontawesome-webfont.eot
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/fonts/fontawesome-webfont.woff
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/fonts/fontawesome-webfont.woff2
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/fonts/fontawesome-webfont.svg
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/fonts/FontAwesome.otf
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/css
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/css/font-awesome.css
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/lib/font-awesome/css/font-awesome.min.css
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/index.htm
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/css
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/css/plot.css
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/css/ui.css
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/README.md
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/js/profile.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/js/ui.js
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/profiles
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/profiles/fluidanimate.coz
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/profiles/dedup.coz
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/profiles/ferret.coz
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/profiles/memcached.coz
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/profiles/swaptions.coz
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/profiles/blackscholes.coz
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/share/coz/viewer/profiles/sqlite.coz
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/cmake/coz-profilerConfig.cmake
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/cmake/coz-profilerConfigVersion.cmake
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/cmake/coz-profilerTargets.cmake
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/cmake/coz-profilerTargets-release.cmake
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/libLIEF.a
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/logging.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ObjC.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Visitor.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/types.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/optional.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/String.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/ParserConfig.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/RegularHeader.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/Parser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/Binary.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/BigObjHeader.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/AuxiliarySymbol.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/Relocation.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/AuxiliarySymbols
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/AuxiliarySymbols/AuxiliarybfAndefSymbol.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/AuxiliarySymbols/AuxiliaryFunctionDefinition.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/AuxiliarySymbols/AuxiliaryFile.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/AuxiliarySymbols/AuxiliaryWeakExternal.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/AuxiliarySymbols/AuxiliaryCLRToken.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/AuxiliarySymbols/AuxiliarySectionDefinition.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/Symbol.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/Header.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF/Section.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/enums.inc
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/ParserConfig.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/ImportEntry.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/CodePage.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/DosHeader.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/ExportEntry.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Parser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info/UnwindCodeX64.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info/internal_arm64.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info/UnwindCodeAArch64.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info/AArch64
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info/AArch64/PackedFunction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info/AArch64/UnpackedFunction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info/RuntimeFunctionAArch64.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info/internal_x64.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/exceptions_info/RuntimeFunctionX64.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceStringFileInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceIcon.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceVarFileInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceVersion.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceDialog.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/langs.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceDialogExtended.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceVar.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceAccelerator.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceStringTable.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/ResourceDialogRegular.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/resources/AcceleratorCodes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/ResourceDirectory.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/EnumToString.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Binary.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/DelayImportEntry.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/CHPEMetadata.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/LoadConfiguration.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/CHPEMetadata
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/CHPEMetadata/Metadata.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/CHPEMetadata/MetadataX86.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/CHPEMetadata/MetadataARM64.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/EnclaveImport.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/EnclaveConfiguration.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/VolatileMetadata.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/DynamicFixupControlTransfer.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/DynamicRelocationBase.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/DynamicFixup.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/DynamicFixupARM64X.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/DynamicFixupGeneric.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/FunctionOverrideInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/DynamicFixupUnknown.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/FunctionOverride.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/DynamicRelocationV1.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/DynamicRelocationV2.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations/DynamicRelocation/DynamicFixupARM64Kernel.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/DataDirectory.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Import.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/ResourceData.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/RichHeader.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/DelayImport.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/LoadConfigurations.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/TLS.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/CodeIntegrity.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/ResourcesManager.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/RelocationEntry.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/ExceptionInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Relocation.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Builder.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Debug.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Export.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/VCFeature.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/CodeView.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/ExDllCharacteristics.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/PDBChecksum.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/Debug.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/PogoEntry.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/Repro.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/CodeViewPDB.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/FPO.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/debug/Pogo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/RichEntry.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Header.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Section.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Factory.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/types.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/ContentInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/SignerInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/GenericContent.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/PKCS9MessageDigest.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/MsCounterSign.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/PKCS9SigningTime.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/GenericType.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/PKCS9CounterSignature.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/MsManifestBinaryID.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/SpcSpOpusInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/MsSpcNestedSignature.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/PKCS9AtSequenceNumber.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/SpcRelaxedPeMarkerCheck.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/SigningCertificateV2.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/ContentType.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/attributes/MsSpcStatementType.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/Attribute.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/Signature.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/OIDToString.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/x509.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/RsaInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/PKCS9TSTInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/SpcIndirectData.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/signature/SignatureParser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/ResourceNode.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/OptionalHeader.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/hash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/enums.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/errors.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/LIEF.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/third-party
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/third-party/span.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/third-party/expected.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ObjC
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ObjC/Protocol.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ObjC/Metadata.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ObjC/Method.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ObjC/Class.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ObjC/IVar.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ObjC/Property.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ObjC/DeclOpt.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/java_structures.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/types.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/Parser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/EnumToString.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/File.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/Header.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/hash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ART/enums.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/Parser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/type_traits.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/EnumToString.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/Binary.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/Method.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/Class.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/Header.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/DexFile.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/hash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT/enums.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/platforms.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/canbe_unique.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/range.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/platforms
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/platforms/android.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/platforms/android
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/platforms/android/version.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/COFF.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/DebugInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/Type.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/CompilationUnit.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/Variable.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/Scope.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Const.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Volatile.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Thrown.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Coarray.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/StringTy.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Pointer.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Base.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Shared.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Array.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/File.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Restrict.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Enum.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Dynamic.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/RValueRef.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Subroutine.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/TemplateAlias.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/ClassLike.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Interface.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Immutable.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Typedef.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/PointerToMember.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Atomic.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/Reference.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/types/SetTy.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/StructType.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/TypeDef.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/Type.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/FunctionType.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/PointerType.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/CompilationUnit.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/EnumType.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/Variable.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/BaseType.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/ArrayType.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/editor/Function.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/Parameter.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/Function.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/Editor.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF/enums.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/endianness_support.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/iterators.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/debug_loc.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ASM.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/types.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/deopt.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/Parser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/EnumToString.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/MapItem.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/File.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/Method.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/Class.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/Type.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/Prototype.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/MapList.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/CodeInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/Header.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/Field.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/instructions.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/hash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX/enums.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/compiler_attributes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/iostream.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/visitor_macros.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/visibility.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/BinaryStream
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/BinaryStream/ASN1Reader.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/BinaryStream/BinaryStream.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/BinaryStream/SpanStream.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/BinaryStream/MemoryStream.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/BinaryStream/VectorStream.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/BinaryStream/FileStream.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/VDEX.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/enums.inc
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/ParserConfig.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/DynamicEntryLibrary.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Parser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/DynamicEntryFlags.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/EnumToString.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/SymbolVersionRequirement.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Binary.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/ProcessorFlags.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/SysvHash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/DynamicEntryRpath.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/SymbolVersionAuxRequirement.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Segment.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/SymbolVersion.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocation.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Builder.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/SymbolVersionDefinition.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Note.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/DynamicEntryArray.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/GnuHash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Symbol.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Header.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Section.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/SymbolVersionAux.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/DynamicEntryRunPath.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/DynamicEntry.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/Core.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/AndroidIdent.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/QNXStack.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/NoteGnuProperty.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/core
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/core/CoreFile.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/core/CoreSigInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/core/CorePrStatus.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/core/CorePrPsInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/core/CoreAuxv.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/properties
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/properties/StackSize.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/properties/AArch64Feature.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/properties/NoteNoCopyOnProtected.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/properties/Needed.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/properties/X86Feature.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/properties/AArch64PAuth.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/properties/Generic.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/properties/X86ISA.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/NoteAbi.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/NoteDetails/Properties.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/hash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/DynamicSharedObject.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/AArch64.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/SH4.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/Mips.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/x86_64.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/i386.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/LoongArch.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/RISCV.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/PowerPC64.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/Hexagon.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/BPF.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/SystemZ.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/Sparc.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/PowerPC.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Relocations/ARM.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/enums.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/RelocationDyld.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/enums.inc
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DylibCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/RelocationFixup.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/CodeSignature.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/LinkerOptHint.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/ChainedBindingInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/ParserConfig.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Routine.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/ExportInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/ThreadCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/AtomInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DyldBindingInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Parser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/UUIDCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/UnknownCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FunctionStarts.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FunctionVariants
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FunctionVariants/SystemWide.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FunctionVariants/X86_64.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FunctionVariants/PerProcess.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FunctionVariants/Arm64.def
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/SourceVersion.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/type_traits.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/EnumToString.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/IndirectBindingInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DyldEnvironment.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Binary.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FilesetCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DylinkerCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FunctionVariants.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DyldChainedFixupsCreator.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Stub.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/VersionMin.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DyldExportsTrie.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DyldInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/BindingInfoIterator.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/SubClient.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/LinkEdit.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/ChainedPointerAnalysis.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/CodeSignatureDir.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/BindingInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/RelocationObject.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/EncryptionInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/TwoLevelHints.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DynamicSymbolCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FatBinary.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/BinaryParser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/NoteCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Relocation.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Builder.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/SegmentSplitInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/RPathCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/SegmentCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DyldChainedFormat.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/MainCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/BuildToolVersion.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Symbol.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/LoadCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Header.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Section.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DataCodeEntry.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/FunctionVariantFixups.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DyldChainedFixups.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/SymbolCommand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/SubFramework.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/BuildVersion.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/DataInCode.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/hash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/enums.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/span.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/DebugInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/Parser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/Binary.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/Relocation.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/Symbol.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/Header.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/Section.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/Function.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Abstract/hash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DyldSharedCache.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/OAT.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DWARF.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DyldSharedCache
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DyldSharedCache/uuid.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DyldSharedCache/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DyldSharedCache/caching.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DyldSharedCache/Dylib.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DyldSharedCache/SubCache.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DyldSharedCache/MappingInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DyldSharedCache/DyldSharedCache.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/Object.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/VDEX
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/VDEX/Parser.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/VDEX/json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/VDEX/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/VDEX/type_traits.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/VDEX/File.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/VDEX/Header.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/VDEX/hash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/ebpf
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/ebpf/opcodes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/ebpf/registers.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/ebpf/Instruction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/riscv
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/riscv/opcodes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/riscv/registers.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/riscv/Instruction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/riscv.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/mips.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/AssemblerConfig.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/arm
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/arm/opcodes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/arm/registers.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/arm/Instruction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/opcodes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/registers.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/Operand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/Instruction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/operands.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/operands
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/operands/Register.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/operands/Memory.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/operands/PCRelative.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64/operands/Immediate.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/aarch64.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/powerpc.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/ebpf.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/Engine.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/Instruction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/mips
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/mips/opcodes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/mips/registers.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/mips/Instruction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/opcodes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/registers.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/Operand.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/Instruction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/operands.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/operands
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/operands/Register.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/operands/Memory.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/operands/PCRelative.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/x86/operands/Immediate.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/arm.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/powerpc
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/powerpc/opcodes.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/powerpc/registers.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/asm/powerpc/Instruction.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/DEX.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/to_json.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/hash.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/DebugInfo.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/utils.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/Type.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/CompilationUnit.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/Union.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/Modifier.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/Pointer.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/Array.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/Attribute.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/Method.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/Enum.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/Simple.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/BitField.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/ClassLike.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/types/Function.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/PublicSymbol.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/Function.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PDB/BuildMetadata.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/enums.hpp
+-- Up-to-date: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include
+-- Up-to-date: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE.h
+-- Up-to-date: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/ImportEntry.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Header.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/OptionalHeader.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/DataDirectory.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/enums.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Import.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/DosHeader.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/EnumToString.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Section.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/PE/Binary.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/types.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/LIEF.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO.h
+-- Up-to-date: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Header.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Segment.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/enums.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Symbol.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/utils.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/DynamicEntry.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Section.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF/Binary.h
+-- Up-to-date: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Header.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Segment.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/enums.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Symbol.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Section.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/LoadCommand.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/MachO/Binary.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/ELF.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/logging.h
+-- Up-to-date: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include
+-- Up-to-date: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/config.h
+-- Up-to-date: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/third-party
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/third-party/internal
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/third-party/internal/span.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/third-party/internal/expected.hpp
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/LIEF/version.h
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/cmake/LIEF/LIEFConfig.cmake
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/cmake/LIEF/LIEFConfigVersion.cmake
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/pkgconfig/LIEF.pc
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/cmake/LIEF/LIEFExport-static.cmake
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/cmake/LIEF/LIEFExport-static-release.cmake
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/lib/libcoz.so
+-- Up-to-date: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/.
+-- Installing: /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/./coz.h
+
+=== install summary ===
+coz_bin=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/bin/coz
+coz_header=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/third_party/install/coz/include/coz.h
+usage: coz [-h] [--version] {run,plot,suggest-points} ...
+
+Coz: a causal profiler that determines optimization potential.
+https://github.com/plasma-umass/coz
+

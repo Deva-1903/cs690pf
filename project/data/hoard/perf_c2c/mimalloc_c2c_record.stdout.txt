@@ -1,0 +1,11 @@
+elapsed_seconds=0.109225977
+threads=4
+iterations_per_thread=30000000
+total_writes=120000000
+ops_per_sec=1098639751.956
+object_size=16
+cache_line_size=64
+alloc_mode=thread
+shared_cacheline_pairs=0
+address_span_bytes=100663296
+checksum=0

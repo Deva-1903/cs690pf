@@ -1,0 +1,8 @@
+elapsed_seconds=2.674688237
+accounts=25000
+transactions=100000
+query_reps=250
+database=:memory:
+sqlite_version=3.53.1
+sqlite_memory_used=9061536
+checksum=167377947764

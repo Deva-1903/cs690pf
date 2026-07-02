@@ -1,0 +1,16 @@
+
+ Performance counter stats for './vectorized 512 5 64':
+
+         937698236      cycles                                                        (66.42%)
+        1363827737      instructions              #    1.45  insn per cycle           (83.21%)
+         378710690      L1-dcache-loads                                               (83.21%)
+          98270241      L1-dcache-load-misses     #   25.95% of all L1-dcache accesses  (83.21%)
+          52214245      LLC-loads                                                     (83.21%)
+              8889      LLC-load-misses           #    0.02% of all LL-cache accesses  (83.95%)
+
+       0.319608430 seconds time elapsed
+
+       0.302709000 seconds user
+       0.007966000 seconds sys
+
+

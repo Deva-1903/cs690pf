@@ -1,0 +1,16 @@
+
+ Performance counter stats for './blocking 768 3 16':
+
+     3,099,074,926      L1-dcache-loads                                               (66.74%)
+       131,569,080      L1-dcache-load-misses     #    4.25% of all L1-dcache accesses  (66.74%)
+           443,538      LLC-loads                                                     (66.74%)
+            12,696      LLC-load-misses           #    2.86% of all LL-cache accesses  (66.74%)
+     3,085,865,182      dTLB-loads                                                    (66.51%)
+            34,717      dTLB-load-misses          #    0.00% of all dTLB cache accesses  (66.51%)
+
+       1.203491095 seconds time elapsed
+
+       1.195467000 seconds user
+       0.007996000 seconds sys
+
+

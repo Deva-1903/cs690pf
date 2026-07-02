@@ -1,0 +1,43 @@
+# Build artifacts
+__pycache__/
+*.pyc
+*.o
+*.a
+*.so
+*.dylib
+*.dSYM/
+paper_mytkowicz/layout_bench/layout_sensitive
+paper_mytkowicz/sqlite_layout/sqlite_layout_bench
+paper_mytkowicz/sqlite_layout/sqlite_layout_bench_fixed
+paper_mytkowicz/sqlite_layout/sqlite_layout_bench_O2
+paper_mytkowicz/sqlite_layout/sqlite_layout_bench_O3
+paper_hoard/benchmarks/allocator_scalability
+paper_hoard/benchmarks/false_sharing
+
+# Paper 1 (Coz) build artifacts
+paper_coz/mini/contention_demo
+paper_coz/mini/critical_path_demo
+paper_coz/mini/pipeline_demo
+paper_coz/mini/sqlite_like_indirect_demo
+paper_coz/sqlite_case_study/sqlite_threadtest_coz_before
+paper_coz/sqlite_case_study/sqlite_threadtest_coz_after
+paper_coz/critical_path_demo
+paper_coz/pipeline_demo
+paper_coz/contention_demo
+paper_coz/sqlite_like_indirect_demo
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/*.fdb_latexmk
+report/*.fls
+
+# Large source/build trees should be intentionally added if needed.
+third_party/src/*
+third_party/build/*
+third_party/install/*
+
+!.gitignore

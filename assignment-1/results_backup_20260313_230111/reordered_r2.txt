@@ -1,0 +1,17 @@
+
+ Performance counter stats for './reordered 768 3':
+
+            840.89 msec task-clock                #    0.999 CPUs utilized          
+        2729713810      L1-dcache-loads           #    3.246 G/sec                    (66.70%)
+         171294468      L1-dcache-load-misses     #    6.28% of all L1-dcache accesses  (66.70%)
+            394151      LLC-loads                 #  468.731 K/sec                    (66.71%)
+              9392      LLC-load-misses           #    2.38% of all LL-cache accesses  (66.71%)
+        2731845665      dTLB-loads                #    3.249 G/sec                    (66.59%)
+             18718      dTLB-load-misses          #    0.00% of all dTLB cache accesses  (66.59%)
+
+       0.841881963 seconds time elapsed
+
+       0.837905000 seconds user
+       0.004009000 seconds sys
+
+

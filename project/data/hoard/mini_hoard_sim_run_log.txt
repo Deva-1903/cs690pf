@@ -1,0 +1,11 @@
+paper2 mini_hoard_sim_edlab run (SIMULATION; not real allocator)
+host=elnux2.cs.umass.edu
+is_edlab=true
+run_date=2026-05-08T22:41:11-0400
+kernel=Linux 5.15.0-174-generic #184-Ubuntu SMP Fri Mar 13 18:41:50 UTC 2026
+cpu_model=Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+num_cpus=56
+compiler=g++
+compiler_version=g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+git_commit=33e84b7
+reps=30 procs=1 2 4 8 16 steps=20000 strategies=serial_single_heap pure_private_heaps private_heaps_ownership private_heaps_threshold hoard_like patterns=same_thread producer_consumer ring_transfer

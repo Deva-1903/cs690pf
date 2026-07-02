@@ -1,0 +1,12 @@
+Mytkowicz layout-padding analysis
+Generated: 2026-05-07T13:44:36.577141-04:00
+Input CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz/layout_runs.csv
+Summary CSV: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/data/mytkowicz/layout_summary.csv
+Plot: /courses/cs600/cs690pf/devaanand/project-Deva-1903-690pf/plots/mytkowicz/layout_padding_runtime.png
+
+Best padding: 4096 bytes, mean 0.104147024s, n=30
+Worst padding: 0 bytes, mean 0.110995573s, n=30
+Worst-vs-best runtime difference: 6.58%
+ASLR modes observed: setarch_R
+CPU pin modes observed: taskset:0
+Hostnames observed: elnux1.cs.umass.edu

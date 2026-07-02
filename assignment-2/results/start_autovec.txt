@@ -1,0 +1,16 @@
+
+ Performance counter stats for './start_autovec 512 5 64':
+
+         951495848      cycles                                                        (66.56%)
+        1325705839      instructions              #    1.39  insn per cycle           (83.37%)
+         419238950      L1-dcache-loads                                               (83.36%)
+          98485500      L1-dcache-load-misses     #   23.49% of all L1-dcache accesses  (83.36%)
+          48991935      LLC-loads                                                     (83.37%)
+             12750      LLC-load-misses           #    0.03% of all LL-cache accesses  (83.35%)
+
+       0.326828068 seconds time elapsed
+
+       0.301798000 seconds user
+       0.011913000 seconds sys
+
+

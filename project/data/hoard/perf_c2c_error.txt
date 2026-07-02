@@ -1,0 +1,6 @@
+
+===== perf c2c run 2026-05-07T15:13:29-0400 =====
+command_line: ./paper_hoard/run_perf_c2c.sh 
+perf c2c record failed for hoard exit=127. See /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/hoard_c2c_record.stdout.txt and /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/hoard_c2c_record.stderr.txt
+perf stat with LLC events failed for hoard exit=127; retrying generic events. See /nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/perf_stat_hoard.stderr.txt
+perf stat failed for hoard exit=127. Raw=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/perf_stat_hoard.csv stderr=/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/hoard/perf_c2c/perf_stat_hoard.stderr.txt

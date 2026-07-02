@@ -1,0 +1,13 @@
+padding_bytes,event,value,unit,raw_file,exit_code
+0,cycles,106633014,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_0.txt,0
+0,instructions,137155973,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_0.txt,0
+0,branches,10850265,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_0.txt,0
+0,branch-misses,12776,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_0.txt,0
+0,cache-misses,3376,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_0.txt,0
+0,L1-icache-load-misses,5761,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_0.txt,0
+4096,cycles,98546510,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_4096.txt,0
+4096,instructions,135836906,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_4096.txt,0
+4096,branches,10919299,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_4096.txt,0
+4096,branch-misses,11999,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_4096.txt,0
+4096,cache-misses,2077,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_4096.txt,0
+4096,L1-icache-load-misses,5352,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz/perf/perf_stat_pad_4096.txt,0

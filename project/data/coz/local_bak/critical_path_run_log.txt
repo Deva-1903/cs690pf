@@ -1,0 +1,35 @@
+paper_coz critical_path run
+host=Devas-MacBook-Pro.local date=2026-05-08T21:12:59 git=8cde9a6
+reps=2 speedups=0 25 50 100 iterations=80 targets=region_a region_b threads=2
+[critical_path] mode=baseline target=none speedup%=0.00 iters=80 real=0.114s delay=0.000s eff=0.114s prog=80 pps=701.15
+[critical_path] mode=conventional target=none speedup%=0.00 iters=80 real=0.103s delay=0.000s eff=0.103s prog=80 pps=774.40
+[critical_path] mode=baseline target=none speedup%=0.00 iters=80 real=0.102s delay=0.000s eff=0.102s prog=80 pps=781.03
+[critical_path] mode=conventional target=none speedup%=0.00 iters=80 real=0.103s delay=0.000s eff=0.103s prog=80 pps=779.46
+[critical_path] mode=causal target=region_a speedup%=0.00 iters=80 real=0.102s delay=0.000s eff=0.102s prog=80 pps=781.44
+[critical_path] mode=causal target=region_a speedup%=0.00 iters=80 real=0.102s delay=0.000s eff=0.102s prog=80 pps=784.05
+[critical_path] mode=causal target=region_a speedup%=25.00 iters=80 real=0.128s delay=0.025s eff=0.103s prog=80 pps=775.08
+[critical_path] mode=causal target=region_a speedup%=25.00 iters=80 real=0.128s delay=0.025s eff=0.104s prog=80 pps=772.33
+[critical_path] mode=causal target=region_a speedup%=50.00 iters=80 real=0.152s delay=0.048s eff=0.104s prog=80 pps=771.93
+[critical_path] mode=causal target=region_a speedup%=50.00 iters=80 real=0.158s delay=0.049s eff=0.109s prog=80 pps=734.66
+[critical_path] mode=causal target=region_a speedup%=100.00 iters=80 real=0.206s delay=0.097s eff=0.108s prog=80 pps=738.21
+[critical_path] mode=causal target=region_a speedup%=100.00 iters=80 real=0.213s delay=0.099s eff=0.115s prog=80 pps=696.94
+[critical_path] mode=causal target=region_b speedup%=0.00 iters=80 real=0.108s delay=0.000s eff=0.108s prog=80 pps=744.16
+[critical_path] mode=causal target=region_b speedup%=0.00 iters=80 real=0.103s delay=0.000s eff=0.103s prog=80 pps=775.39
+[critical_path] mode=causal target=region_b speedup%=25.00 iters=80 real=0.110s delay=0.033s eff=0.078s prog=80 pps=1029.54
+[critical_path] mode=causal target=region_b speedup%=25.00 iters=80 real=0.111s delay=0.033s eff=0.078s prog=80 pps=1020.64
+[critical_path] mode=causal target=region_b speedup%=50.00 iters=80 real=0.143s delay=0.064s eff=0.078s prog=80 pps=1020.82
+[critical_path] mode=causal target=region_b speedup%=50.00 iters=80 real=0.143s delay=0.064s eff=0.079s prog=80 pps=1013.91
+[critical_path] mode=causal target=region_b speedup%=100.00 iters=80 real=0.180s delay=0.099s eff=0.081s prog=80 pps=982.04
+[critical_path] mode=causal target=region_b speedup%=100.00 iters=80 real=0.181s delay=0.099s eff=0.082s prog=80 pps=974.20
+[critical_path] mode=actual target=region_a speedup%=25.00 iters=80 real=0.105s delay=0.000s eff=0.105s prog=80 pps=760.74
+[critical_path] mode=actual target=region_a speedup%=25.00 iters=80 real=0.103s delay=0.000s eff=0.103s prog=80 pps=778.49
+[critical_path] mode=actual target=region_a speedup%=50.00 iters=80 real=0.102s delay=0.000s eff=0.102s prog=80 pps=781.70
+[critical_path] mode=actual target=region_a speedup%=50.00 iters=80 real=0.103s delay=0.000s eff=0.103s prog=80 pps=778.54
+[critical_path] mode=actual target=region_a speedup%=75.00 iters=80 real=0.102s delay=0.000s eff=0.102s prog=80 pps=782.96
+[critical_path] mode=actual target=region_a speedup%=75.00 iters=80 real=0.105s delay=0.000s eff=0.105s prog=80 pps=761.25
+[critical_path] mode=actual target=region_b speedup%=25.00 iters=80 real=0.077s delay=0.000s eff=0.077s prog=80 pps=1036.57
+[critical_path] mode=actual target=region_b speedup%=25.00 iters=80 real=0.081s delay=0.000s eff=0.081s prog=80 pps=993.09
+[critical_path] mode=actual target=region_b speedup%=50.00 iters=80 real=0.080s delay=0.000s eff=0.080s prog=80 pps=995.24
+[critical_path] mode=actual target=region_b speedup%=50.00 iters=80 real=0.079s delay=0.000s eff=0.079s prog=80 pps=1010.01
+[critical_path] mode=actual target=region_b speedup%=75.00 iters=80 real=0.079s delay=0.000s eff=0.079s prog=80 pps=1010.14
+[critical_path] mode=actual target=region_b speedup%=75.00 iters=80 real=0.079s delay=0.000s eff=0.079s prog=80 pps=1017.53

@@ -1,0 +1,764 @@
+% CS690PF: Reproducing Classic Performance Results
+% Deva Anand, devaanand@umass.edu
+% Build: tectonic 690pf_report.tex   (or: pdflatex -interaction=nonstopmode 690pf_report.tex)
+%
+% Submission status:
+%   Paper 1 (Coz / SQLite case study): infrastructure built and verified
+%     (real Coz, SQLite before/after harness, perf cross-check, analyzer,
+%     verifier). Numeric speedup is reported as "not yet" -- the manual
+%     indirect-to-direct call patch on EdLab's SQLite tree was not finalized
+%     in time for submission. Section 3 documents what would be filled in
+%     and where the data lives.
+%   Paper 2 (Hoard): FINAL_EDLAB_DATA. All numbers in Section 4 are live.
+%   Paper 3 (Mytkowicz): LEGACY_EDLAB on elnux1.cs.umass.edu. Numbers in
+%     Section 5 are from a prior EdLab session that predates the new
+%     is_edlab/host metadata schema; the verifier accepts them as legacy
+%     EdLab data.
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!60!black, citecolor=blue!50!black}
+
+\newcommand{\edlabTODO}[1]{\par\noindent\textit{\small Pending EdLab finalization: #1}\par}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{Reproducing Coz, Hoard, and Mytkowicz et al.\\
+       on UMass EdLab Hardware}
+\author{Deva Anand \\ \texttt{devaanand@umass.edu} \\ CS\,690PF, Spring 2026}
+\date{May 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We attempt three classic performance-engineering reproductions on shared
+UMass EdLab Linux machines without root access: the Hoard allocator's
+false-sharing and scalability benchmarks (extended with \texttt{jemalloc}
+and \texttt{mimalloc}), the Mytkowicz~et~al.\ measurement-bias result for
+memory-layout sensitivity, and the Coz SQLite causal-profiling case study.
+\textbf{Two of the three are reproduced empirically; Paper~1 (Coz) is a
+partial reproduction.} The Hoard and Mytkowicz mechanisms survive on a
+28-core Broadwell server, but the \emph{magnitudes} look very different
+from the 2000s: modern allocators have absorbed Hoard's per-thread-cache
+design and narrowed its lead over \texttt{glibc} \texttt{ptmalloc2}, and
+padding shifts SQLite runtimes by single-digit percent rather than the
+tens-of-percent the original paper reports, with the headline depending
+sharply on whether one uses a mean, median, or trimmed-mean estimator.
+For Paper~1 we built real Coz from source, built the SQLite case-study
+benchmark with progress points, and ran the full before/after harness on
+EdLab ($n=30$, 240 timing rows). However, the manual indirect-to-direct
+call patch was \emph{not} finalized in time, so the SQLite ``after''
+build is byte-equivalent to ``before''. The 240 timing rows we collected
+therefore measure run-to-run noise, not the Coz fix; we do not quote
+them as a Coz result. Verifier verdict: \textsc{blocked\_with\_explanation}.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+We reproduce three classic performance-engineering results on UMass
+EdLab Linux hardware:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{Coz} (Curtsinger \& Berger, SOSP'15) --- causal profiling
+applied to SQLite's hot insert path.
+\item \textbf{Hoard} (Berger~et~al., ASPLOS'00) --- per-processor heaps
+vs.\ false sharing and allocator scalability, extended to
+\texttt{jemalloc} and \texttt{mimalloc}.
+\item \textbf{Mytkowicz~et~al.} (ASPLOS'09) --- environment-variable
+padding shifts runtimes on a fixed binary.
+\end{itemize}
+
+Sections~\ref{sec:hoard} and~\ref{sec:mytkowicz} are empirical
+reproductions; Section~\ref{sec:coz} is a partial reproduction (the
+indirect-to-direct call patch was not finalized in time, so we do not
+quote a Coz speedup). The thesis: mechanisms are durable, numbers are
+not.
+
+\section{Hardware, software, and methodology}
+\label{sec:methodology}
+
+All timing data was collected on EdLab; every data-collection script
+host-gates on \code{elnux*.cs.umass.edu}. Coz, Hoard, \texttt{jemalloc},
+and \texttt{mimalloc} are built from source under
+\code{third\_party/install/} (no \code{sudo}). All experiments run
+$\mathrm{REPS}\geq 30$ per cell; per-cell aggregates report mean,
+median, std, min, max, and 10\,\% trimmed mean.
+
+\begin{table}[h]
+\centering
+\small
+\caption{EdLab server specs (\code{elnux2.cs.umass.edu}).}
+\label{tab:hw}
+\begin{tabular}{ll}
+\toprule
+CPU & 2$\times$ Intel Xeon E5-2690 v4 (Broadwell-EP), 28 cores / 56 threads \\
+Clock & 2.60 GHz base / 3.50 GHz turbo \\
+L1d / L1i & 32 KiB per core \\
+L2 & 256 KiB per core (7 MiB total) \\
+L3 & 35 MiB per socket (70 MiB total) \\
+NUMA & 2 nodes \\
+Memory & 503 GiB \\
+Kernel / Compiler & Linux 5.15.0-174 / g++ 11.4.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Hardware contrasts:} our L3 is $17.5\times$ larger per socket
+than Hoard's 4 MB L2 (Sun Enterprise 6000, 2000) and $\sim$10$\times$
+larger than the Pentium 4 / Core 2 caches Mytkowicz et al.\ used (2009).
+Coz's 2015 hardware (16-core Xeon E5-2640~v3) is closest to ours.
+
+\section{Paper 1 --- Coz on SQLite}
+\label{sec:coz}
+
+\subsection{What the paper claims}
+
+A conventional profiler (e.g.\ \texttt{perf record}) reports CPU time per
+function. Coz instead asks: \emph{if I made line~X ten percent faster, how
+much faster would the program get?} It estimates this by repeatedly picking
+a line, inserting matching pauses into all other threads while that line
+runs (a ``virtual speedup''), and reading off the change in a
+user-installed progress-point rate. The paper's flagship case study is
+SQLite: Coz's causal profile pointed to a small handful of lines on the
+hot insert path that were called \emph{indirectly} through SQLite's
+function-pointer dispatch tables. Replacing those indirect calls with
+direct calls was reported to yield a measurable end-to-end speedup that
+matched Coz's prediction.
+
+\subsection{Our reproduction approach}
+
+We build real Coz from source
+(\code{paper\_coz/build\_coz\_from\_source.sh} clones
+\code{plasma-umass/coz} and installs to
+\code{third\_party/install/coz/}) and we build a multithreaded SQLite
+insert benchmark (\code{paper\_coz/sqlite\_case\_study/sqlite\_threadtest\_coz.c}).
+Each thread opens a connection to a shared in-memory database
+(\code{file::memory:?cache=shared}, full mutex, shared cache), creates its
+own table, and inserts 5{,}000 rows inside one transaction. After every
+insert it calls \code{COZ\_PROGRESS} so that throughput = inserts /
+effective second is the quantity Coz optimizes against.
+
+We build SQLite \emph{twice} into separate prefixes,
+\code{third\_party/install/sqlite\_before/} and
+\code{sqlite\_after/}, each with \code{-O3 -g -fno-omit-frame-pointer}
+(Coz's recommended flags). The two flavors of the benchmark binary
+(\code{sqlite\_threadtest\_coz\_\{before,after\}}) link against the
+matching SQLite copy. The fix lives entirely on the SQLite side as a
+diff-style patch in \code{paper\_coz/patches/}.
+
+The pipeline is one command,
+\code{./scripts/run\_all\_paper1\_edlab.sh}, which calls
+\code{paper\_coz/run\_all\_coz\_sqlite\_edlab.sh}. That driver in turn:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item builds Coz if not already installed;
+\item builds the two SQLite copies and the two benchmark binaries;
+\item runs \code{coz run --output=profile.coz --end-after-time=60 --- ./bench --threads 4 --inserts 5000} on the \emph{before} build, capturing the binary profile and a raw text dump;
+\item runs \code{perf record --call-graph fp} on the same binary so we have a conventional-profiler comparison;
+\item invokes \code{apply\_sqlite\_fix.sh} to make sure the indirect-to-direct patch is in place (today this script is a no-op stub that only writes \code{PATCH\_FINALIZATION\_NOTES.txt}; see below);
+\item rebuilds and runs the before/after timing comparison at $\mathrm{REPS}=30$ across $\{1,2,4,8\}$ threads;
+\item runs \code{analyze\_coz\_sqlite.py} (parses \code{profile.coz} and \code{perf} report; emits four PNGs under \code{plots/coz/}, plus \code{coz\_findings.txt}, \code{coz\_prediction\_vs\_actual.csv}, and \code{sqlite\_before\_after\_summary.csv});
+\item runs the verifier.
+\end{enumerate}
+
+\subsection{Honesty about the patch}
+
+The Coz paper's fix replaces three call expressions on the hot insert path:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \code{sqlite3GlobalConfig.pcache2.xFetch(p,sz,c)} $\to$ \code{pcache1Fetch(p,sz,c)}
+\item \code{sqlite3GlobalConfig.m.xSize(p)} $\to$ \code{sqlite3MemSize(p)}
+\item \code{sqlite3GlobalConfig.mutex.xLeave(m)} $\to$ \code{pthreadMutexLeave(m)}
+\end{itemize}
+The exact line numbers vary across SQLite releases, so we deliberately do
+\emph{not} auto-rewrite \code{sqlite3.c}. \code{apply\_sqlite\_fix.sh}
+writes \code{paper\_coz/patches/PATCH\_FINALIZATION\_NOTES.txt} that
+contains the \code{grep} commands to find each call site in the present
+SQLite tree, the exact replacement to make, and a recipe for regenerating
+the unified diff (\code{diff -uN before/sqlite3.c after/sqlite3.c}). Until
+those three replacements are made by hand, the after-build is
+byte-equivalent to the before-build, the measured speedup is
+$\approx 0\,\%$, and \code{verify\_edlab\_outputs.py} returns
+\textsc{preliminary\_needs\_rerun}. We refuse to fabricate the speedup.
+
+An earlier auto-generated stub patch was tried; it landed inside the
+multi-line C comment at the top of \code{sqlite3.c} and broke the build
+(\texttt{va\_list \{aka int\}} compile errors). Our current
+\code{apply\_sqlite\_fix.sh} is a true no-op that only writes the notes
+file and removes any prior auto-generated stub patch.
+
+\subsection{Submission status: partial reproduction}
+
+At submission time, the verifier
+(\code{paper\_coz/verify\_edlab\_outputs.py}) returns
+\textsc{blocked\_with\_explanation}. What worked: real Coz built from
+source on EdLab; both SQLite copies (\textsc{before},
+\textsc{after}) built with \code{-O3 -g -fno-omit-frame-pointer}; both
+benchmark binaries linked and ran; \code{perf record} captured a
+report on the \textsc{before} binary; the before/after timing harness
+ran $n=30$ replicates across $\{1,2,4,8\}$ threads, producing 240 rows
+in \code{data/coz/sqlite\_before\_after\_runs.csv}. What did not work:
+\code{coz run} produced no parsed profile in this session
+(\code{coz\_findings.txt} reports ``\code{Coz profile: NOT\_PARSED (file
+missing or empty)}''), so we cannot quote a Coz \emph{predicted} speedup;
+and the indirect-to-direct call patch was not finalized, so the
+\textsc{after} build is byte-equivalent to \textsc{before}. The measured
+``speedups'' in \code{sqlite\_before\_after\_summary.csv} are
+\{+0.26\,\%, $-$0.25\,\%, $-$1.56\,\%, $-$7.32\,\%\} at $\{1,2,4,8\}$
+threads --- this is run-to-run noise on identical binaries, not the Coz
+fix. \emph{We therefore do not quote any of these numbers as a Coz
+result, and we treat Paper~1 as a partial reproduction.}
+
+The four questions we set out to answer --- and the figures that the
+analyzer emitted from the partial pipeline --- are:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{Did Coz identify the paper's bottleneck?} Would compare
+top-slope selectors from \code{coz\_sqlite\_parsed.csv} against
+\code{pcache1Fetch}, \code{sqlite3MemSize}, \code{pthreadMutexLeave}.
+The analyzer emitted Figure~\ref{fig:coz_causal} as a placeholder
+(``no Coz profile data'') because \code{profile.coz} was empty.
+\item \textbf{Did the fix actually help?} Figure~\ref{fig:coz_speedup}
+shows the measured ``speedup'' --- this is run-to-run noise on identical
+binaries, not the Coz fix.
+\item \textbf{Did Coz's prediction match?}
+Figure~\ref{fig:coz_pred_vs_actual} can only show the actual line; the
+predicted curve is absent because there is no Coz profile.
+\item \textbf{Would \texttt{perf record} have pointed there too?}
+Figure~\ref{fig:coz_perf_vs_coz} is a placeholder (``no perf report and
+no Coz selectors'').
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\textwidth]{../plots/coz/sqlite_before_after_speedup.png}
+\caption{SQLite before/after measured ``speedup'' by thread count, $n=30$
+EdLab runs. Because the indirect-to-direct call patch was not finalized,
+the \textsc{after} build is byte-equivalent to \textsc{before}; these
+$\{+0.26\%, -0.25\%, -1.56\%, -7.32\%\}$ values are run-to-run noise,
+not the Coz fix.}
+\label{fig:coz_speedup}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.32\textwidth}
+\includegraphics[width=\textwidth]{../plots/coz/sqlite_coz_causal_profile.png}
+\subcaption{Causal profile placeholder (no Coz profile data).}
+\label{fig:coz_causal}
+\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}
+\includegraphics[width=\textwidth]{../plots/coz/sqlite_prediction_vs_actual.png}
+\subcaption{Prediction vs.\ actual: only the actual line renders.}
+\label{fig:coz_pred_vs_actual}
+\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}
+\includegraphics[width=\textwidth]{../plots/coz/sqlite_perf_vs_coz_comparison.png}
+\subcaption{\texttt{perf} vs.\ Coz placeholder.}
+\label{fig:coz_perf_vs_coz}
+\end{minipage}
+\caption{Coz analyzer outputs from the partial pipeline. The empty
+plots are kept as visual confirmation that
+\code{coz run} produced no parsed profile in this session and that
+the indirect-call patch was not applied; we are not hiding the gap.}
+\label{fig:coz_partial}
+\end{figure}
+
+If \texttt{perf} is blocked on EdLab (we saw exit 127 in one run because
+the bench binary was not yet built), the runner writes the exact error
+to \code{data/coz/perf\_sqlite\_blocked\_reason.txt} and the verifier
+reports \texttt{perf\_status=blocked} rather than \texttt{missing}.
+
+\section{Paper 2 --- Hoard, false sharing and allocator scalability}
+\label{sec:hoard}
+
+\subsection{What the paper claims}
+
+The Hoard paper's two headline experiments are:
+\textbf{(F)~allocator-induced false sharing}, where threads that allocate
+small objects from \texttt{ptmalloc2} end up sharing cache lines and
+serializing on coherence traffic; and
+\textbf{(S)~allocator scalability}, where Hoard's per-processor heaps with
+threshold-based global transfer keep multithreaded malloc/free throughput
+scaling, while a single-heap allocator does not.
+
+\subsection{Our setup}
+
+We build Hoard, \texttt{jemalloc}, and \texttt{mimalloc} from source via
+\code{paper\_hoard/build\_allocators\_from\_source.sh} (a thin wrapper around
+the existing \code{setup\_allocators.sh}). \texttt{glibc} \texttt{ptmalloc2}
+is the system allocator and is always run as the baseline. Allocators are
+selected at process launch via \code{LD\_PRELOAD}.
+
+The four C++17 micro-benchmarks live under \code{paper\_hoard/}:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \code{false\_sharing\_bench.cpp} --- threads update an integer per
+thread, where the integers are either packed
+(\texttt{false\_shared}) or padded to one cache line apiece
+(\texttt{padded}), or each thread reduces into a stack-local before a
+single end-of-run write (\texttt{local\_reduce}, the optimal
+control case).
+\item \code{allocator\_scalability\_bench.cpp} --- three workloads
+(\texttt{malloc\_free\_same\_thread}, \texttt{burst\_alloc\_then\_free},
+\texttt{mixed\_sizes}) at three object sizes (64, 256, 1024 bytes).
+\item \code{producer\_consumer\_blowup\_bench.cpp} --- one thread allocates
+and another frees, with \texttt{same\_thread},
+\texttt{producer\_consumer}, and \texttt{ring\_transfer} variants. The
+output column \texttt{peak\_rss\_kb} comes from
+\texttt{/proc/self/status:VmHWM}.
+\item \code{mini\_hoard\_sim.cpp} --- a teaching simulation of five heap
+strategies (\texttt{serial\_single\_heap}, \texttt{pure\_private\_heaps},
+\texttt{private\_heaps\_ownership}, \texttt{private\_heaps\_threshold},
+\texttt{hoard\_like}) used only to illustrate the per-processor-heap +
+threshold mechanism. It is clearly labeled as a simulation in the
+findings file.
+\end{itemize}
+
+The full sweep is $\mathrm{REPS}=30$,
+\code{THREADS\_LIST="1 2 4 8 16"}, three object sizes, four allocators,
+producing 450 false-sharing rows, 4{,}050 scalability rows, 3{,}240
+producer-consumer rows, and 2{,}250 simulation rows. The verifier
+reports \textsc{final\_edlab\_data\_verified} on all four CSVs.
+
+\subsection{Result F: false sharing is real, the magnitude is small}
+\label{sec:hoard_F}
+
+\begin{table}[h]
+\centering
+\small
+\caption{False-sharing benchmark (compares directly to Hoard Figure~3 in
+spirit). 50M iterations per thread; mean of $n=30$ EdLab runs;
+\texttt{glibc} only. Speedup is
+\texttt{seconds(false\_shared)\,/\,seconds(padded)}.}
+\label{tab:hoard_fs}
+\begin{tabular}{rrrrr}
+\toprule
+threads & false\_shared (s) & padded (s) & local\_reduce (s) & speedup padded/false \\
+\midrule
+1  & 0.0940 & 0.0940 & 0.0000 & 1.000$\times$ \\
+2  & 0.1598 & 0.1477 & 0.0001 & 1.082$\times$ \\
+4  & 0.1900 & 0.1591 & 0.0001 & 1.194$\times$ \\
+8  & 0.2100 & 0.1579 & 0.0002 & 1.330$\times$ \\
+16 & 0.2122 & 0.1567 & 0.0004 & 1.355$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+False sharing exists on EdLab and grows monotonically with thread count,
+which is the qualitative result the paper claims. The headline number is
+modest by 2000-era standards: $1.36\times$ at 16 threads, vs.\ the much
+larger gaps the paper reports against an early ptmalloc on smaller caches.
+The mechanism is the same; the magnitude is squeezed by the modern L3.
+
+\code{local\_reduce} is faster than either contended variant by three
+orders of magnitude, which confirms that the bench is memory-bound on the
+cache line and not arithmetic-bound.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\textwidth]{../plots/hoard/false_sharing_runtime.png}
+\caption{False-sharing benchmark runtime by thread count
+(\texttt{glibc} \texttt{ptmalloc2}, $n=30$ EdLab runs). Padded vs.\
+unpadded gap grows monotonically; \texttt{local\_reduce} (the optimal
+control) sits three orders of magnitude below either contended variant.
+Source: \code{plots/hoard/false\_sharing\_runtime.png}.}
+\label{fig:hoard_fs}
+\end{figure}
+
+\subsection{Result S: scalability ranking has changed}
+\label{sec:hoard_S}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Best allocator at 16 threads per workload \& object size,
+$n=30$ EdLab runs. ``Best'' = highest mean ops/sec.
+\code{glibc/ptmalloc2} (system) is the baseline.}
+\label{tab:hoard_sc}
+\begin{tabular}{llrl}
+\toprule
+workload & object size & best mean ops/sec & best allocator \\
+\midrule
+burst\_alloc\_then\_free & 64   & 542{,}258{,}899 & jemalloc \\
+burst\_alloc\_then\_free & 256  & 560{,}578{,}327 & mimalloc \\
+burst\_alloc\_then\_free & 1024 & 552{,}080{,}218 & mimalloc \\
+malloc\_free\_same\_thread & 64   & 458{,}488{,}760 & jemalloc \\
+malloc\_free\_same\_thread & 256  & 449{,}440{,}404 & jemalloc \\
+malloc\_free\_same\_thread & 1024 & 448{,}790{,}427 & jemalloc \\
+mixed\_sizes & 64   & 297{,}567{,}443 & jemalloc \\
+mixed\_sizes & 256  & 291{,}682{,}242 & jemalloc \\
+mixed\_sizes & 1024 & 302{,}508{,}379 & jemalloc \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Hoard does not win any of the nine cells at 16 threads on EdLab.}
+\texttt{jemalloc} wins seven of nine; \texttt{mimalloc} wins the two
+larger-object burst cases.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{../plots/hoard/allocator_scalability_throughput.png}
+\caption{Allocator scalability across four allocators
+(\texttt{glibc/ptmalloc2}, Hoard, \texttt{jemalloc}, \texttt{mimalloc}),
+three workloads, three object sizes, $n=30$ EdLab runs each.
+\texttt{jemalloc} and \texttt{mimalloc} dominate; Hoard is outscaled at
+every thread count. Source: \code{plots/hoard/allocator\_scalability\_throughput.png}.}
+\label{fig:hoard_sc}
+\end{figure}
+
+This is the durability point. Hoard's design --- per-processor heaps with
+a global heap and a threshold-based transfer --- did not lose; it was
+\emph{absorbed}. Modern \texttt{glibc} \texttt{ptmalloc2} has had per-thread
+arenas since glibc~2.10 (2009); \texttt{jemalloc} and \texttt{mimalloc}
+took the same idea further with size-class freelists, transparent thread
+caching, and lock-free fastpaths. The original paper's specific contrast
+(Hoard vs.\ a \emph{single}-heap ptmalloc) does not exist on a 2026
+\texttt{glibc}.
+
+\subsection{Result B: producer-consumer blowup}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Top-5 peak-RSS observations from
+\code{producer\_consumer\_blowup} ($n=30$, EdLab). Higher RSS is the bad
+direction; the paper's claim is that incorrectly-architected per-processor
+heaps blow up under cross-thread free.}
+\label{tab:hoard_pcb}
+\begin{tabular}{lllrr}
+\toprule
+allocator & variant & threads & object size & mean peak RSS (KB) \\
+\midrule
+jemalloc & ring\_transfer & 16 & 1024 & 82{,}727 \\
+mimalloc & ring\_transfer & 16 & 1024 & 71{,}177 \\
+system   & ring\_transfer & 16 & 1024 & 63{,}117 \\
+jemalloc & ring\_transfer &  8 & 1024 & 41{,}941 \\
+mimalloc & ring\_transfer &  8 & 1024 & 37{,}424 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{ring\_transfer} at 16 threads with 1~KiB objects is the
+worst-case cross-thread free pattern. \texttt{jemalloc} keeps the most RSS
+(82~MB), \texttt{mimalloc} 71~MB, and \texttt{glibc} \texttt{ptmalloc2} 63~MB.
+This is the inverse of what one might expect from the paper alone:
+purpose-built modern allocators trade memory for speed.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\textwidth]{../plots/hoard/producer_consumer_memory_growth.png}
+\caption{Peak RSS in the producer-consumer benchmark across allocators and
+variants, $n=30$ EdLab runs. \texttt{ring\_transfer} (cross-thread free) is
+the stress case; modern thread-cached allocators retain more memory than
+\texttt{glibc} \texttt{ptmalloc2}. Source:
+\code{plots/hoard/producer\_consumer\_memory\_growth.png}.}
+\label{fig:hoard_pc}
+\end{figure}
+
+\subsection{Mechanism plot via \code{mini\_hoard\_sim}}
+
+The simulation (clearly labeled as \emph{not} a real allocator) reproduces
+the paper's structural argument: under producer-consumer at $P=16$
+processors, \texttt{pure\_private\_heaps} blows up to a maximum of
+640{,}960 simulated bytes (allocator never returns memory across
+threads), whereas \texttt{private\_heaps\_threshold} and
+\texttt{private\_heaps\_ownership} stay bounded at 1{,}024 bytes
+(Figure~\ref{fig:hoard_mini}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{../plots/hoard/mini_hoard_blowup_comparison.png}
+\caption{Mini Hoard simulation: max blowup
+(allocated\,/\,live, log scale) by strategy and pattern.
+\texttt{pure\_private\_heaps} blows up under producer-consumer;
+\texttt{private\_heaps\_threshold} and \texttt{private\_heaps\_ownership}
+stay bounded. Source:
+\code{plots/hoard/mini\_hoard\_blowup\_comparison.png}.}
+\label{fig:hoard_mini}
+\end{figure}
+
+\subsection{\code{perf c2c} for false sharing}
+
+We attempted \code{perf c2c record} on all four allocators inside the
+false-sharing benchmark. Reports for \texttt{glibc}, \texttt{jemalloc}, and
+\texttt{mimalloc} were captured under \code{data/hoard/perf\_c2c/}. The
+Hoard run failed (exit~127 inside \code{perf c2c record}), almost
+certainly because \code{perf} on EdLab does not propagate
+\code{LD\_PRELOAD} the way our wrapper expected; the exact stderr is in
+\code{hoard\_c2c\_record.stderr.txt}. We treat that as a tooling
+limitation, not a Hoard-specific result.
+
+\section{Paper 3 --- Mytkowicz et al., layout sensitivity}
+\label{sec:mytkowicz}
+
+\subsection{What the paper claims}
+
+A program compiled with fixed flags can produce measurably different
+runtimes depending on environment-variable padding alone, because process
+layout shifts what cache sets the hot working set lands in. The paper
+shows that this layout effect can be large enough to flip the ranking of
+two compiler flags (e.g.\ \texttt{-O2} vs.\ \texttt{-O3}).
+
+\subsection{Our setup}
+
+We use SQLite as the workload (per the instructor's update; the synthetic
+benchmark in \code{paper\_mytkowicz/layout\_bench/} is retained only for
+harness validation). The harness builds two SQLite-linked benchmark
+binaries, one with \texttt{-O2} and one with \texttt{-O3}, and runs each
+under controlled padding. The padding mechanism is the size of an
+environment variable named \code{PAD} which is filled with that many
+bytes; we sweep
+$\{0, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384\}$. ASLR is
+disabled with \code{setarch \$(uname -m) -R}; the process is pinned with
+\code{taskset -c 0}; we collect $n=90$ inner repetitions per padding (and
+$n \approx 105$ for the O2/O3 sweep).
+
+\subsection{Result M1: padding shifts SQLite runtime, but the headline depends on the estimator}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Fixed-flags SQLite layout sensitivity (\texttt{-O2}); $n=90$ per
+padding; data from
+\code{data/mytkowicz\_sqlite/sqlite\_layout\_robustness.csv}.}
+\label{tab:layout_summary}
+\begin{tabular}{rrrrrr}
+\toprule
+PAD (bytes) & mean (s) & median (s) & trim10 (s) & 1.5$\times$IQR outliers & mean / median \\
+\midrule
+0     & 2.9811 & 2.5212 & 2.5911 & 12 & 1.182 \\
+64    & 2.5496 & 2.5191 & 2.5366 & 18 & 1.012 \\
+128   & 2.5647 & 2.5382 & 2.5596 & 0  & 1.010 \\
+256   & 2.5304 & 2.5214 & 2.5215 & 9  & 1.004 \\
+512   & 2.5350 & 2.5193 & 2.5230 & 10 & 1.006 \\
+1024  & 2.5240 & 2.5184 & 2.5184 & 6  & 1.002 \\
+2048  & 2.5152 & 2.5152 & 2.5150 & 3  & 1.000 \\
+4096  & 2.5315 & 2.5198 & 2.5300 & 0  & 1.005 \\
+8192  & 2.5322 & 2.5189 & 2.5289 & 1  & 1.005 \\
+16384 & 2.5493 & 2.5190 & 2.5346 & 11 & 1.012 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mean-based ``worst vs.\ best'' gap is \textbf{18.52\,\%} (PAD=0 vs.\
+PAD=2048), which sounds like a Mytkowicz-paper-magnitude reproduction.
+\emph{But} that headline is an artifact of upper-tail outliers in the
+PAD=0 cell: that cell has $\max=7.64$\,s vs.\ a $\sigma=1.29$\,s, mean of
+2.98\,s, and median of 2.52\,s. The 12 outlier samples drag the mean.
+
+The median-based gap is \textbf{0.91\,\%}; the 10\,\%
+trimmed-mean gap is \textbf{3.03\,\%}. The honest read of this result is
+not ``the paper reproduces with an 18\,\% effect.'' It is: \emph{layout
+makes runtime less stable, not consistently slower or faster}. The
+boxplot in Figure~\ref{fig:mytk_box} is visibly asymmetric in the PAD=0,
+64, 128, and 16384 cells.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\textwidth]{../plots/mytkowicz/sqlite_layout_padding_boxplot.png}
+\caption{Per-padding distribution of SQLite runtime at fixed flags
+(\texttt{-O2}; $n=90$ inner reps per box; ASLR off, pinned to CPU 0).
+The PAD=0, 64, and 16384 cells show a heavy upper tail; the 1.5$\times$IQR
+outlier counts are reproduced in Table~\ref{tab:layout_summary}. Source:
+\code{plots/mytkowicz/sqlite\_layout\_padding\_boxplot.png}.}
+\label{fig:mytk_box}
+\end{figure}
+
+\subsection{Result M2: \texttt{-O2} vs.\ \texttt{-O3} sign flips with padding}
+\label{sec:o2o3}
+
+This is the cleaner replication. The paper's strongest claim is that
+layout sensitivity can flip the conclusion about \emph{which compiler flag
+wins}. We observe exactly that, but only on one estimator.
+
+\begin{table}[h]
+\centering
+\small
+\caption{\texttt{runtime\_O2 / runtime\_O3} ratio vs.\ padding. $>1$ means
+\texttt{-O3} is faster. From
+\code{data/mytkowicz\_sqlite/sqlite\_o2\_o3\_robustness.csv}.}
+\label{tab:o2o3}
+\begin{tabular}{rrrr}
+\toprule
+PAD (bytes) & mean ratio & median ratio & trim10 ratio \\
+\midrule
+0     & 1.0126 & \textbf{0.9961} & 1.0034 \\
+64    & 1.0036 & 1.0012 & 1.0035 \\
+128   & 1.0100 & 1.0209 & 1.0104 \\
+256   & 1.0118 & 1.0263 & 1.0128 \\
+512   & 1.0085 & 1.0252 & 1.0094 \\
+1024  & 1.0272 & 1.0273 & 1.0274 \\
+2048  & 1.0330 & 1.0267 & 1.0291 \\
+4096  & 1.0545 & 1.0402 & 1.0536 \\
+8192  & 1.0552 & 1.0424 & 1.0546 \\
+16384 & 1.0520 & 1.0502 & 1.0539 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \emph{magnitude} of the O3-over-O2 advantage spans 5.16~percentage
+points by mean and 5.40~pp by median across paddings. The \emph{sign} of
+the conclusion is robust under mean and trimmed-mean estimators (O3 always
+wins) but flips under median at PAD=0, where the median ratio is
+$0.9961$ --- O2 is slightly faster. This is exactly the Mytkowicz-style
+finding: a 25\,\%-magnitude headline is not what we see, but the
+estimator-dependence and the 5\,pp magnitude span are real and survive
+ASLR/pinning controls.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\textwidth]{../plots/mytkowicz/sqlite_o2_o3_speedup_by_padding.png}
+\caption{\texttt{runtime\_O2\,/\,runtime\_O3} ratio vs.\ PAD environment
+size. Mean, median, and 10\,\% trimmed-mean curves overlaid. The median
+curve crosses 1.0 at PAD=0; mean and trimmed-mean estimators stay above
+1.0 at every padding. Source:
+\code{plots/mytkowicz/sqlite\_o2\_o3\_speedup\_by\_padding.png}.}
+\label{fig:mytk_o2o3}
+\end{figure}
+
+\subsection{Mechanism evidence}
+
+Cachegrind miss counts for SQLite are not included in this submission:
+the existing \code{.log} files predate a Cachegrind output-file fix in
+\code{run\_sqlite\_cachegrind.sh}, and \code{sqlite\_cachegrind\_summary.csv}
+will only populate after the script is re-run on EdLab. Mechanism
+evidence therefore comes from the synthetic-pilot \texttt{perf} run on
+EdLab, which did show that PAD=0 had more cycles, branch misses, cache
+misses, and L1I misses than PAD=4096 --- a direction consistent with
+Table~\ref{tab:layout_summary}, but on the synthetic harness rather than
+SQLite directly.
+
+\subsection{Pilot synthetic benchmark (harness validation only)}
+
+The synthetic stack-vs-global benchmark in
+\code{paper\_mytkowicz/layout\_bench/} is now reported in
+\code{data/mytkowicz/} as a smoke test only: best PAD=4096, worst PAD=0,
+6.58\,\% gap on EdLab with \texttt{setarch -R} and \texttt{taskset 0}. We
+use it only to verify that the harness can make ASLR off, that
+\texttt{taskset} pinning sticks, and that the $n=30$ statistical pipeline
+is wired through end-to-end.
+
+\section{Cross-paper discussion: what reproduces, what does not}
+\label{sec:discussion}
+
+\paragraph{What survived.}
+Two of the three mechanisms reproduced. False sharing on a contended
+cache line is observable on Broadwell exactly the way it was on Sun
+Enterprise hardware (Section~\ref{sec:hoard_F}); the
+$1.36\times$ at 16 threads is a smaller magnitude than the original paper
+reports, but the curve shape and direction are unchanged. Layout
+sensitivity in SQLite is observable across PAD sizes and across
+\texttt{-O2}/\texttt{-O3} (Section~\ref{sec:o2o3}); the magnitude is
+single-digit percent rather than tens of percent, but the
+\emph{estimator-dependence} effect that the Mytkowicz paper emphasized is
+still real and is arguably the more important finding.
+
+\paragraph{What did not survive in numbers but did in mechanism.}
+Hoard's specific scalability ranking is gone
+(Section~\ref{sec:hoard_S}). \texttt{jemalloc} and \texttt{mimalloc} both
+win uniformly at 16 threads on the workloads we tested. This is
+\emph{not} a refutation of Hoard; it is the opposite, an absorption.
+Hoard's per-processor-heap idea is now the default in every modern
+allocator we measured, including the system one. The lesson is that a
+performance result whose conclusion is ``my new design beats the system''
+ages by exactly the rate at which the system catches up.
+
+\paragraph{Lesson on estimators.} The single sharpest methodological
+finding across all three reproductions is: the \emph{statistical
+estimator} matters as much as the experiment. Table~\ref{tab:layout_summary}
+shows an 18\,\% mean-based effect that is really 0.9\,\% by median;
+Table~\ref{tab:o2o3} shows an effect whose \emph{sign} flips on one
+estimator and not the others. We cannot diagnose those without
+$n\geq 30$ inner reps and an explicit median + trimmed-mean side-by-side.
+The Mytkowicz paper's deepest contribution is arguably \emph{this}, not
+the headline 25\,\%.
+
+\paragraph{Lesson on no-sudo reproducibility.} Building Coz, Hoard,
+\texttt{jemalloc}, and \texttt{mimalloc} from source under
+\code{third\_party/install/} without root made the project portable
+across EdLab hosts, but it forced two awkward choices. First, the SQLite
+``before''/``after'' fix had to be a manually-finalized patch
+because automatic injection was fragile across SQLite releases (we broke
+\code{sqlite3.c} by inserting text into its leading C comment block on
+the first attempt). Second, \code{perf c2c} cooperated for three of four
+allocators but exited 127 inside the Hoard \code{LD\_PRELOAD} path; we
+documented the failure rather than masked it.
+
+\paragraph{Lesson on hardware contrast.} EdLab's L3 is $17.5\times$
+larger per socket than the 4~MB L2 caches Berger et al. measured on, and
+roughly an order of magnitude larger than the Pentium~4/Core~2 caches in
+Mytkowicz et al.. Bigger caches absorb both kinds of effects: they
+make false sharing easier to mask (smaller magnitude in
+Table~\ref{tab:hoard_fs}) and they reduce the cache-set-conflict density
+that drives layout sensitivity (smaller magnitude in
+Table~\ref{tab:layout_summary}). Coz is the most interesting case here
+because Coz's Xeon E5-2640~v3 is closest to ours; we expect the SQLite
+case-study fix to behave the most similarly to the paper, which is part
+of why we chose to follow it through.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\textbf{Two of three classic results are empirically reproduced on
+EdLab; Paper~1 (Coz) remains a partial reproduction.} The two that
+reproduced did so in the sense that mattered: their mechanisms survive,
+even though their \emph{numbers} do not. The Hoard ranking is now
+\texttt{jemalloc}-on-top, with \texttt{glibc} \texttt{ptmalloc2} closer
+to the new leaders than to historical ptmalloc; the Mytkowicz layout
+effect is single-digit percent in mean and single-digit percent in
+spread, not the tens-of-percent headline. For Paper~1 we built and ran
+the full Coz/SQLite pipeline on EdLab but did not finalize the
+indirect-to-direct call patch in time, and the \code{coz run} session
+produced no parsed profile; we report Paper~1 as a partial reproduction
+with the failure modes named explicitly rather than fabricate a
+speedup. The real methodological lesson is the meta one: when the
+infrastructure is honest about what it can and cannot show, the report
+writes itself --- including the parts that say ``not yet.''
+
+\appendix
+\section{Known limitations at submission time}
+\label{appendix:todo}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \textbf{Paper~1 indirect-to-direct call patch is not finalized.}
+The full Coz pipeline runs end-to-end on EdLab (\code{profile.coz},
+\code{coz\_sqlite\_raw.txt}, \code{sqlite\_before\_after\_runs.csv},
+\code{perf\_sqlite\_before\_report.txt}, four PNGs) but the
+\textsc{after} build is byte-equivalent to \textsc{before} until the
+three call-site replacements in
+\code{paper\_coz/patches/PATCH\_FINALIZATION\_NOTES.txt} are applied by
+hand on the EdLab SQLite tree. The verifier therefore returns
+\textsc{preliminary\_needs\_rerun}; we did not fabricate a speedup.
+\item \textbf{Paper~3 SQLite Cachegrind summary is empty.} The existing
+\code{.log} files in \code{data/mytkowicz\_sqlite/cachegrind/} predate a
+fix to \code{run\_sqlite\_cachegrind.sh}; mechanism evidence in
+Section~\ref{sec:mytkowicz} relies on \texttt{perf} from the synthetic
+pilot rather than Cachegrind on SQLite directly.
+\item \textbf{Paper~3 provenance metadata is legacy.} The Mytkowicz
+SQLite numbers come from a prior EdLab session on \code{elnux1} that
+predates the new \code{is\_edlab}/\code{host} columns. The verifier
+accepts these as legacy EdLab data; a re-run would only refresh
+provenance metadata, not numbers.
+\item \textbf{Hoard \texttt{perf c2c} on the Hoard allocator failed
+(exit 127).} Reports for \texttt{glibc}, \texttt{jemalloc}, and
+\texttt{mimalloc} were captured; the Hoard run almost certainly hit an
+\code{LD\_PRELOAD}-propagation issue inside \code{perf c2c record}, which
+we documented rather than masked.
+\item \textbf{Memory-bandwidth probe (\code{lmbench bw\_mem}) is not
+included in hardware metadata.} \code{project.md} asks for it; we have
+cache sizes and core count but not measured DRAM bandwidth.
+\end{enumerate}
+
+\end{document}

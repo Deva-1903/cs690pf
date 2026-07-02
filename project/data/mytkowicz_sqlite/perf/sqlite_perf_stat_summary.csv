@@ -1,0 +1,13 @@
+padding_bytes,event,value,unit,raw_file,exit_code,aslr_mode,cpu_pin
+2048,cycles,9126100914,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_2048.txt,0,setarch_R,taskset:0
+2048,instructions,17395047241,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_2048.txt,0,setarch_R,taskset:0
+2048,branches,3560642582,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_2048.txt,0,setarch_R,taskset:0
+2048,branch-misses,51909944,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_2048.txt,0,setarch_R,taskset:0
+2048,cache-misses,248606,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_2048.txt,0,setarch_R,taskset:0
+2048,L1-icache-load-misses,2305617,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_2048.txt,0,setarch_R,taskset:0
+0,cycles,9059569609,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_0.txt,0,setarch_R,taskset:0
+0,instructions,17424992208,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_0.txt,0,setarch_R,taskset:0
+0,branches,3567615396,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_0.txt,0,setarch_R,taskset:0
+0,branch-misses,52073879,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_0.txt,0,setarch_R,taskset:0
+0,cache-misses,232040,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_0.txt,0,setarch_R,taskset:0
+0,L1-icache-load-misses,2369857,,/nfs/elsrv4/users1/grad/devaanand/cs690pf/project-Deva-1903-690pf/data/mytkowicz_sqlite/perf/perf_stat_pad_0.txt,0,setarch_R,taskset:0

@@ -1,0 +1,3 @@
+paper_hoard producer_consumer_blowup run
+reps=2 threads=1 2 sizes=64 variants=same_thread producer_consumer ring_transfer
+allocators detected: system
